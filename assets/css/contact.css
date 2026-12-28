@@ -1,0 +1,712 @@
+/* ==========================================================================
+   LEADPLAY — Contact / Inquire Now Page Styles (contact.css)
+   Split-screen minimalist enterprise enquiry experience
+   ========================================================================== */
+
+.lp-contact-section {
+  min-height: 100vh;
+  padding: calc(var(--lp-nav-height) + 48px) 0 84px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lp-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.lp-contact-visual-card {
+  position: relative;
+  border-radius: var(--lp-radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--lp-border);
+  background: radial-gradient(circle at 50% 45%, rgba(255, 59, 71, 0.14), #0C0C11 72%);
+  aspect-ratio: 16 / 10;
+  margin-bottom: 28px;
+}
+.lp-contact-visual-card canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lp-contact-meta-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: var(--lp-radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--lp-border-subtle);
+  margin-top: 18px;
+}
+
+.lp-contact-meta-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 59, 71, 0.12);
+  border: 1px solid var(--lp-border-red);
+  color: var(--lp-red-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lp-form-card {
+  padding: clamp(24px, 3.5vw, 40px);
+  border-radius: var(--lp-radius-xl);
+  background: linear-gradient(155deg, rgba(24, 24, 29, 0.90), rgba(14, 14, 18, 0.96));
+  border: 1px solid var(--lp-border-strong);
+  box-shadow: var(--lp-shadow-lg);
+}
+
+.lp-form-alert {
+  display: none;
+  padding: 14px 16px;
+  border-radius: var(--lp-radius-sm);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-top: 16px;
+}
+.lp-form-alert.is-visible { display: block; }
+.lp-form-alert.is-demo {
+  background: rgba(245, 158, 11, 0.10);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  color: #FDE68A;
+}
+.lp-form-alert.is-success {
+  background: rgba(52, 211, 153, 0.10);
+  border: 1px solid rgba(52, 211, 153, 0.36);
+  color: #A7F3D0;
+}
+.lp-form-alert.is-error {
+  background: rgba(255, 59, 71, 0.12);
+  border: 1px solid rgba(255, 59, 71, 0.42);
+  color: #FECACA;
+}
+
+.lp-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: lp-orbit-spin 0.7s linear infinite;
+}
+
+/* ==========================================================================
+   TEMPORARY YOUTUBE-STYLE WHITE / BLACK / RED THEME (contact.html ONLY)
+   Scoped to body.lp-theme-light so removing the class restores dark theme.
+   ========================================================================== */
+body.lp-theme-light,
+html:has(body.lp-theme-light) {
+  background-color: #FFFFFF;
+  color: #0F0F0F;
+}
+
+body.lp-theme-light::before {
+  background:
+    radial-gradient(ellipse 65% 45% at 80% 8%, rgba(255, 59, 71, 0.06), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 15% 88%, rgba(255, 59, 71, 0.04), transparent 70%);
+}
+
+/* Light theme headings & text */
+body.lp-theme-light h1,
+body.lp-theme-light h2,
+body.lp-theme-light h3,
+body.lp-theme-light h4,
+body.lp-theme-light .lp-title-lg,
+body.lp-theme-light .lp-title-md {
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-text-gradient {
+  background: linear-gradient(120deg, #0F0F0F 0%, #E63946 58%, #FF3B47 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.lp-theme-light p,
+body.lp-theme-light .lp-lead {
+  color: #4B5563;
+}
+
+body.lp-theme-light .lp-eyebrow {
+  color: #E63946;
+}
+
+/* Light Navbar */
+body.lp-theme-light .lp-nav {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(15, 15, 15, 0.08);
+}
+
+body.lp-theme-light .lp-nav.is-scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: rgba(15, 15, 15, 0.12);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+body.lp-theme-light .lp-brand {
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-brand:hover {
+  color: #0F0F0F;
+}
+
+.lp-nav-official-logo {
+  height: 46px;
+  width: auto;
+  aspect-ratio: 431 / 164;
+  object-fit: contain;
+  background: transparent;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+.lp-footer-official-logo {
+  height: 50px;
+}
+
+.lp-logo-official-hero {
+  width: 88%;
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+.lp-nav-gif-logo {
+  height: 44px;
+  width: auto;
+  aspect-ratio: 724 / 241;
+  object-fit: contain;
+  background: transparent;
+  display: block;
+}
+
+.lp-footer-gif-logo {
+  height: 42px;
+}
+
+body.lp-theme-light .lp-nav-links {
+  background: #F4F4F5;
+  border-color: rgba(15, 15, 15, 0.08);
+}
+
+body.lp-theme-light .lp-nav-link {
+  color: #3F3F46;
+}
+
+body.lp-theme-light .lp-nav-link:hover {
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-nav-link.active {
+  color: #FFFFFF;
+  background: #FF3B47;
+}
+
+body.lp-theme-light .lp-nav-link.active::after {
+  display: none;
+}
+
+body.lp-theme-light .lp-sound-toggle {
+  background: #F4F4F5;
+  border-color: rgba(15, 15, 15, 0.12);
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-sound-toggle:hover {
+  border-color: rgba(15, 15, 15, 0.28);
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-sound-toggle.is-enabled {
+  background: rgba(255, 59, 71, 0.10);
+  border-color: #FF3B47;
+  color: #B81D24;
+}
+
+body.lp-theme-light .lp-mobile-menu-btn {
+  background: #F4F4F5;
+  border-color: rgba(15, 15, 15, 0.14);
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-mobile-drawer {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+body.lp-theme-light .lp-mobile-drawer-close {
+  background: #F4F4F5;
+  border-color: rgba(15, 15, 15, 0.14);
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-mobile-drawer-links a {
+  background: #F8F8FA;
+  border-color: rgba(15, 15, 15, 0.08);
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-mobile-drawer-links a.active {
+  background: rgba(255, 59, 71, 0.10);
+  border-color: #FF3B47;
+  color: #0F0F0F;
+}
+
+/* Contact Left-Side 3D Hero Image Card */
+body.lp-theme-light .lp-contact-hero-frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 15, 15, 0.08);
+  box-shadow: 0 20px 52px rgba(15, 15, 15, 0.09);
+  margin-bottom: 26px;
+}
+body.lp-theme-light .lp-contact-hero-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.lp-theme-light .lp-contact-hero-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* Interactive Animated Engagement Stage (replaces static logo box) */
+body.lp-theme-light .lp-contact-live-stage {
+  position: relative;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #FFFFFF 0%, #FFF7F8 100%);
+  border: 1px solid rgba(15, 15, 15, 0.09);
+  box-shadow: 0 18px 46px rgba(15, 15, 15, 0.07), 0 0 0 1px rgba(255, 59, 71, 0.05) inset;
+  overflow: hidden;
+  margin-bottom: 26px;
+}
+
+.lp-contact-stage-top {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.lp-contact-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 59, 71, 0.25);
+  box-shadow: 0 6px 18px rgba(15, 15, 15, 0.06);
+  font-family: var(--lp-font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #0F0F0F;
+}
+.lp-contact-stage-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF3B47;
+  box-shadow: 0 0 8px rgba(255, 59, 71, 0.75);
+  animation: lp-pulse-dot 1.4s infinite ease-in-out;
+}
+
+.lp-contact-stage-markets {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(15, 15, 15, 0.10);
+  font-family: var(--lp-font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #52525B;
+}
+
+#lpContactStageCanvas {
+  width: 100%;
+  height: 290px;
+  display: block;
+  cursor: crosshair;
+}
+
+.lp-contact-stage-footer {
+  padding: 12px 16px 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border-top: 1px solid rgba(15, 15, 15, 0.07);
+  backdrop-filter: blur(10px);
+}
+
+.lp-contact-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.lp-contact-step-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 15, 15, 0.10);
+  background: #F4F4F5;
+  color: #3F3F46;
+  font-family: var(--lp-font-display);
+  font-size: 0.70rem;
+  font-weight: 600;
+  transition: all 0.22s ease;
+}
+.lp-contact-step-pill:hover {
+  border-color: rgba(255, 59, 71, 0.45);
+  color: #0F0F0F;
+}
+.lp-contact-step-pill.is-active {
+  background: #FF3B47;
+  border-color: #FF3B47;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(255, 59, 71, 0.30);
+}
+
+.lp-contact-stage-caption {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #52525B;
+  line-height: 1.4;
+}
+
+/* Light Info Card & Pending Badges */
+body.lp-theme-light .lp-contact-meta-card {
+  background: #F9F9FB;
+  border: 1px solid rgba(15, 15, 15, 0.10);
+}
+
+body.lp-theme-light .lp-contact-meta-icon {
+  background: rgba(255, 59, 71, 0.10);
+  border-color: rgba(255, 59, 71, 0.28);
+  color: #E63946;
+}
+
+body.lp-theme-light .lp-meta-val {
+  color: #0F0F0F !important;
+  font-weight: 600;
+}
+
+body.lp-theme-light .lp-tag-pending {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #92400E;
+}
+
+/* Light Form Card & Controls */
+body.lp-theme-light .lp-form-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 15, 15, 0.11);
+  box-shadow: 0 20px 60px rgba(15, 15, 15, 0.08);
+}
+
+body.lp-theme-light .lp-label {
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-input,
+body.lp-theme-light .lp-textarea {
+  background: #F9F9FB;
+  border: 1px solid rgba(15, 15, 15, 0.16);
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-input::placeholder,
+body.lp-theme-light .lp-textarea::placeholder {
+  color: #71717A;
+}
+
+body.lp-theme-light .lp-input:focus,
+body.lp-theme-light .lp-textarea:focus {
+  background: #FFFFFF;
+  border-color: #FF3B47;
+  box-shadow: 0 0 0 3px rgba(255, 59, 71, 0.16);
+}
+
+body.lp-theme-light .lp-check {
+  color: #27272A;
+}
+
+body.lp-theme-light .lp-check input[type="checkbox"] {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(15, 15, 15, 0.30);
+}
+
+body.lp-theme-light .lp-field-error {
+  color: #DC2626;
+}
+
+body.lp-theme-light .lp-form-alert.is-demo {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+  color: #92400E;
+}
+
+body.lp-theme-light .lp-form-alert.is-error {
+  background: #FEF2F2;
+  border-color: #EF4444;
+  color: #991B1B;
+}
+
+body.lp-theme-light .lp-form-alert.is-success {
+  background: #ECFDF5;
+  border-color: #10B981;
+  color: #065F46;
+}
+
+/* Light Footer & Modals */
+body.lp-theme-light .lp-footer {
+  background: #F9F9FB;
+  border-top: 1px solid rgba(15, 15, 15, 0.10);
+}
+
+body.lp-theme-light .lp-footer-heading {
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-footer-desc,
+body.lp-theme-light .lp-footer-links a,
+body.lp-theme-light .lp-footer-links button {
+  color: #4B5563;
+}
+
+body.lp-theme-light .lp-footer-links a:hover,
+body.lp-theme-light .lp-footer-links button:hover {
+  color: #E63946;
+}
+
+body.lp-theme-light .lp-footer-bottom {
+  border-top-color: rgba(15, 15, 15, 0.10);
+  color: #6B7280;
+}
+
+body.lp-theme-light .lp-modal-card {
+  background: #FFFFFF;
+  border-color: rgba(15, 15, 15, 0.14);
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-modal-body,
+body.lp-theme-light .lp-modal-body h4 {
+  color: #27272A;
+}
+
+body.lp-theme-light .lp-btn-icon {
+  background: #F4F4F5;
+  border-color: rgba(15, 15, 15, 0.14);
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-social-btn {
+  background: #FFFFFF;
+  border-color: rgba(15, 15, 15, 0.16);
+  color: #0F0F0F;
+}
+
+body.lp-theme-light .lp-social-btn:hover {
+  background: #FF3B47;
+  border-color: #FF3B47;
+  color: #FFFFFF;
+}
+
+/* Contact Page Audio Prompt & Floating Player — Sleek unobstructed pill + left-side player */
+body.lp-theme-light .lp-audio-prompt {
+  top: 84px;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  width: auto;
+  max-width: calc(100vw - 24px);
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 59, 71, 0.34);
+  box-shadow: 0 12px 32px rgba(15, 15, 15, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translate(-50%, -18px);
+}
+body.lp-theme-light .lp-audio-prompt.is-visible {
+  transform: translate(-50%, 0);
+}
+body.lp-theme-light .lp-audio-prompt-head {
+  margin-bottom: 0;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+}
+body.lp-theme-light .lp-audio-prompt-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+body.lp-theme-light .lp-audio-prompt-title { color: #0F0F0F; font-size: 0.80rem; white-space: nowrap; }
+body.lp-theme-light .lp-audio-prompt-sub { display: none; }
+body.lp-theme-light .lp-audio-prompt-actions { flex-wrap: nowrap; gap: 6px; }
+body.lp-theme-light .lp-audio-prompt-actions .lp-btn-sm { padding: 6px 12px; font-size: 0.74rem; }
+
+body.lp-theme-light .lp-contact-section {
+  padding-top: 138px;
+  padding-bottom: 64px;
+}
+
+/* Compact top-centered floating pill player — never overlaps left email card or right enquiry form */
+body.lp-theme-light .lp-audio-player {
+  top: 80px;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  transform: translate(-50%, -14px);
+  width: min(680px, calc(100vw - 28px));
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(15, 15, 15, 0.14);
+  box-shadow: 0 14px 36px rgba(15, 15, 15, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+body.lp-theme-light .lp-audio-player.is-open {
+  transform: translate(-50%, 0);
+}
+body.lp-theme-light .lp-audio-player .lp-ap-top {
+  flex: 1;
+  min-width: 180px;
+  margin-bottom: 0;
+  gap: 10px;
+}
+body.lp-theme-light .lp-audio-player .lp-ap-controls {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+  gap: 6px;
+}
+body.lp-theme-light .lp-audio-player .lp-ap-controls > span:last-child {
+  display: none;
+}
+body.lp-theme-light .lp-audio-player .lp-ap-transcript {
+  width: 100%;
+  border-radius: 14px;
+  margin-top: 4px;
+}
+body.lp-theme-light .lp-ap-title { color: #0F0F0F; font-size: 0.82rem; }
+body.lp-theme-light .lp-ap-label { color: #E63946; font-size: 0.62rem; }
+body.lp-theme-light .lp-ap-btn { background: #F4F4F5; color: #18181B; width: 30px; height: 30px; }
+body.lp-theme-light .lp-ap-btn:hover { background: #E4E4E7; color: #0F0F0F; }
+body.lp-theme-light .lp-ap-btn.is-primary { background: #FF3B47; color: #FFFFFF; }
+body.lp-theme-light .lp-ap-transcript-btn { border-color: rgba(15, 15, 15, 0.16); color: #3F3F46; padding: 4px 10px; font-size: 0.72rem; }
+body.lp-theme-light .lp-ap-transcript { background: #F9F9FB; border-color: rgba(15, 15, 15, 0.10); color: #27272A; }
+.lp-ap-close-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 15, 15, 0.14);
+  background: #F4F4F5;
+  color: #3F3F46;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+.lp-ap-close-btn:hover {
+  background: rgba(255, 59, 71, 0.12);
+  border-color: #FF3B47;
+  color: #B81D24;
+}
+@media (max-width: 767.98px) {
+  body.lp-theme-light .lp-contact-section {
+    padding-top: 96px;
+    padding-bottom: 112px;
+  }
+  body.lp-theme-light .lp-audio-prompt {
+    top: auto;
+    bottom: 12px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    border-radius: 16px;
+    transform: translateY(16px);
+    padding: 8px 12px;
+    gap: 8px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.lp-theme-light .lp-audio-prompt.is-visible {
+    transform: translateY(0);
+  }
+  body.lp-theme-light .lp-audio-prompt-head {
+    justify-content: center;
+    gap: 8px;
+  }
+  body.lp-theme-light .lp-audio-prompt-head > div {
+    min-width: 0;
+  }
+  body.lp-theme-light .lp-audio-prompt-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  body.lp-theme-light .lp-audio-prompt-title {
+    font-size: 0.74rem;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  body.lp-theme-light .lp-audio-prompt-actions {
+    width: 100%;
+    gap: 8px;
+  }
+  body.lp-theme-light .lp-audio-prompt-actions .lp-btn-sm {
+    flex: 1;
+    justify-content: center;
+    padding: 6px 10px;
+    font-size: 0.73rem;
+  }
+  body.lp-theme-light .lp-audio-player {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    max-width: none;
+    border-radius: 18px;
+    transform: translateY(18px);
+    padding: 10px 12px;
+  }
+  body.lp-theme-light .lp-audio-player.is-open {
+    transform: translateY(0);
+  }
+}

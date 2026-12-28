@@ -1,0 +1,125 @@
+/* ==========================================================================
+   LEADPLAY — Technology, AI & Digital Marketing Styles (technology.css)
+   ========================================================================== */
+
+.lp-tech-card {
+  position: relative;
+  height: 100%;
+  border-radius: var(--lp-radius-lg);
+  background: var(--lp-bg-card);
+  border: 1px solid var(--lp-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--lp-t-med) var(--lp-ease-out), border-color var(--lp-t-med), box-shadow var(--lp-t-med);
+}
+
+.lp-tech-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--lp-border-red);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 32px rgba(255, 59, 71, 0.14);
+}
+
+.lp-tech-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 59, 71, 0.10), #0B0B0F 74%);
+  border-bottom: 1px solid var(--lp-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.lp-tech-stage svg {
+  width: 100%;
+  height: 100%;
+  max-height: 185px;
+}
+
+.lp-tech-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+/* AI Automation Meter Showcase */
+.lp-automation-showcase {
+  border-radius: var(--lp-radius-xl);
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(20, 20, 26, 0.92), rgba(10, 10, 14, 0.98));
+  border: 1px solid rgba(255, 59, 71, 0.25);
+  box-shadow: var(--lp-shadow-lg), 0 0 60px rgba(184, 29, 36, 0.14);
+}
+
+.lp-auto-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--lp-border-subtle);
+}
+
+.lp-auto-step {
+  padding: 14px;
+  border-radius: var(--lp-radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--lp-border-subtle);
+  transition: all 0.35s var(--lp-ease-out);
+  cursor: pointer;
+}
+.lp-auto-step.is-active {
+  background: rgba(255, 59, 71, 0.14);
+  border-color: var(--lp-red);
+  box-shadow: 0 0 24px rgba(255, 59, 71, 0.22);
+}
+.lp-auto-step-num {
+  font-family: var(--lp-font-mono);
+  font-size: 0.70rem;
+  color: var(--lp-red-glow);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.lp-auto-step-title {
+  font-family: var(--lp-font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+.lp-auto-step-desc {
+  font-size: 0.78rem;
+  color: var(--lp-text-secondary);
+}
+
+/* Scanning Laser inside Automation Stage */
+.lp-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #FF3B47, #FFFFFF, #FF3B47, transparent);
+  box-shadow: 0 0 22px 4px rgba(255, 59, 71, 0.75);
+  animation: lp-scan-sweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Unified Ecosystem Orbit */
+.lp-ecosystem-wrap {
+  position: relative;
+  border-radius: var(--lp-radius-xl);
+  padding: 36px 24px;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 59, 71, 0.14), rgba(11, 11, 15, 0.95) 68%);
+  border: 1px solid var(--lp-border);
+  overflow: hidden;
+}
+
+@media (max-width: 991.98px) {
+  .lp-auto-steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575.98px) {
+  .lp-auto-steps { grid-template-columns: 1fr; }
+}

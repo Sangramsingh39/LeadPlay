@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inquire Now — LEADPLAY</title>
+  <meta name="description"
+    content="Start a meaningful conversation with LEADPLAY about research-driven B2B engagement, appointment setting, or technology solutions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/contact.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body class="lp-theme-light">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="lp-nav" id="lpNav">
+    <div class="lp-nav-inner">
+      <a href="index.html" class="lp-brand" aria-label="LEADPLAY Home">
+        <img class="lp-nav-official-logo" src="assets/images/branding/leadplay-official-logo.png"
+          alt="LEADPLAY — Generate. Nurture. Grow.">
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="lp-nav-links">
+          <li><a class="lp-nav-link" href="index.html">Home</a></li>
+          <li><a class="lp-nav-link" href="solutions.html">B2B Solutions</a></li>
+          <li><a class="lp-nav-link" href="technology.html">Technology &amp; AI</a></li>
+          <li><a class="lp-nav-link active" href="contact.html" aria-current="page">Inquire Now</a></li>
+        </ul>
+      </nav>
+      <div class="lp-nav-actions">
+        <button type="button" class="lp-sound-toggle" id="lpSoundToggle" aria-pressed="false"
+          aria-label="Toggle voice narration sound">
+          <span class="lp-sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="lp-sound-label">Sound Off</span>
+        </button>
+        <button type="button" class="lp-mobile-menu-btn" id="lpMobileMenuBtn" aria-label="Open menu"
+          aria-expanded="false" aria-controls="lpMobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lp-mobile-drawer" id="lpMobileDrawer" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <button type="button" class="lp-mobile-drawer-close" id="lpMobileDrawerClose" aria-label="Close menu">✕</button>
+    <ul class="lp-mobile-drawer-links">
+      <li><a href="index.html">Home <span>01</span></a></li>
+      <li><a href="solutions.html">B2B Solutions <span>02</span></a></li>
+      <li><a href="technology.html">Technology &amp; AI <span>03</span></a></li>
+      <li><a href="contact.html" class="active">Inquire Now <span>04</span></a></li>
+    </ul>
+  </div>
+
+  <main id="main-content">
+      <section class="lp-contact-section" data-page-intro data-narration-id="contact-intro"
+        data-narration-title="Contact LEADPLAY"
+        data-narration="Let's build something meaningful. Good business does not begin with a pitch, it begins with understanding. Share a brief note using the enquiry form whenever you are ready.">
+        <div class="lp-container">
+          <div class="lp-contact-grid">
+            <!-- Left Split: Uploaded 3D Meeting & Engagement Visual + Heading + Configurable Contact Info -->
+            <div>
+              <div class="lp-contact-hero-frame">
+                <img src="assets/images/contact/contact-hero.jpg" alt="Connect with LEADPLAY — calendar scheduling, decision-makers, and meaningful business conversations">
+              </div>
+              <span class="lp-eyebrow">Inquire Now</span>
+              <h1 class="lp-title-lg mb-3">Let's Build Something <span class="lp-text-gradient">Meaningful.</span></h1>
+              <p class="lp-lead">Good business doesn't begin with a pitch. It begins with understanding.</p>
+
+              <div class="lp-contact-meta-card">
+                <div class="lp-contact-meta-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.12em;color:#6B7280;">Official
+                    Business Email</div>
+                  <div class="lp-meta-val" style="font-size:0.92rem;color:#0F0F0F;" data-lp-email>Official business
+                    email
+                    pending client confirmation</div>
+                </div>
+              </div>
+
+              <div class="lp-social-row mt-4" data-lp-social></div>
+            </div>
+
+            <!-- Right Split: Accessible Enquiry Form (EXACTLY 5 FIELDS, NO PHONE, 2 UNCHECKED CONSENT CHECKBOXES) -->
+            <div class="lp-form-card">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <h2 class="lp-title-md">Send an Enquiry</h2>
+                <span class="lp-tag-pending">Demo Mode — Backend Pending</span>
+              </div>
+
+              <form id="lpContactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label class="lp-label" for="lpFirstName">First Name <span class="req">*</span></label>
+                    <input type="text" id="lpFirstName" name="firstName" class="lp-input" autocomplete="given-name"
+                      placeholder="First name" required>
+                    <div class="lp-field-error" id="errFirstName" role="alert"></div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="lp-label" for="lpLastName">Last Name <span class="req">*</span></label>
+                    <input type="text" id="lpLastName" name="lastName" class="lp-input" autocomplete="family-name"
+                      placeholder="Last name" required>
+                    <div class="lp-field-error" id="errLastName" role="alert"></div>
+                  </div>
+                  <div class="col-12">
+                    <label class="lp-label" for="lpCompany">Company Name <span class="req">*</span></label>
+                    <input type="text" id="lpCompany" name="companyName" class="lp-input" autocomplete="organization"
+                      placeholder="Your organisation" required>
+                    <div class="lp-field-error" id="errCompany" role="alert"></div>
+                  </div>
+                  <div class="col-12">
+                    <label class="lp-label" for="lpEmail">Official Email Address <span class="req">*</span></label>
+                    <input type="email" id="lpEmail" name="officialEmail" class="lp-input" autocomplete="email"
+                      placeholder="name@company.com" required>
+                    <div class="lp-field-error" id="errEmail" role="alert"></div>
+                  </div>
+                  <div class="col-12">
+                    <label class="lp-label" for="lpMessage">Message <span class="req">*</span></label>
+                    <textarea id="lpMessage" name="message" class="lp-textarea" rows="4"
+                      placeholder="Tell us about your business goals, target audience, or technology challenge..."
+                      required></textarea>
+                    <div class="lp-field-error" id="errMessage" role="alert"></div>
+                  </div>
+
+                  <!-- Separate Unchecked Consent Checkboxes -->
+                  <div class="col-12 mt-3">
+                    <label class="lp-check" for="lpConsentContact">
+                      <input type="checkbox" id="lpConsentContact" required>
+                      <span>I consent to being contacted regarding my enquiry. <span
+                          style="color:var(--lp-red);">*</span></span>
+                    </label>
+                    <div class="lp-field-error" id="errConsentContact" role="alert"></div>
+                  </div>
+                  <div class="col-12">
+                    <label class="lp-check" for="lpConsentUpdates">
+                      <input type="checkbox" id="lpConsentUpdates">
+                      <span>I would like to receive relevant business updates. (Optional)</span>
+                    </label>
+                  </div>
+
+                  <div class="col-12 mt-4">
+                    <button type="submit" id="lpContactSubmit" class="lp-btn lp-btn-primary w-100">
+                      <span>Submit Enquiry</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="lpContactAlert" class="lp-form-alert" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a href="index.html" class="lp-brand" aria-label="LEADPLAY Home">
+            <img class="lp-nav-official-logo lp-footer-official-logo"
+              src="assets/images/branding/leadplay-official-logo.png" alt="LEADPLAY — Generate. Nurture. Grow.">
+          </a>
+          <p class="lp-footer-desc">Meaningful Conversations. Measurable Opportunities.</p>
+          <div class="lp-social-row" data-lp-social></div>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <div class="lp-footer-heading">Navigation</div>
+          <ul class="lp-footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="solutions.html">B2B Solutions</a></li>
+            <li><a href="technology.html">Technology &amp; AI</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="lp-footer-heading">Policies (Draft)</div>
+          <ul class="lp-footer-links">
+            <li><button type="button" data-legal="privacy">Privacy Policy</button></li>
+            <li><button type="button" data-legal="cookies">Cookie Policy</button></li>
+            <li><button type="button" data-legal="terms">Terms &amp; Conditions</button></li>
+            <li><button type="button" data-open-optout>Email Preferences / Opt-out</button></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <div class="lp-footer-heading">Connect</div>
+          <p style="font-size:0.88rem;color:#4B5563;" data-lp-email>Official business email pending client confirmation
+          </p>
+        </div>
+      </div>
+      <div class="lp-footer-bottom"><span>&copy; <span data-lp-year>2026</span> LEADPLAY.</span><span>All rights
+          reserved.</span></div>
+    </div>
+  </footer>
+
+  <!-- First-Visit Non-Blocking Voice Narration Prompt -->
+  <aside class="lp-audio-prompt" id="lpAudioPrompt" role="dialog" aria-label="Voice narration preference">
+    <div class="lp-audio-prompt-head">
+      <div class="lp-audio-prompt-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        </svg>
+      </div>
+      <div>
+        <div class="lp-audio-prompt-title">Experience LEADPLAY with voice narration.</div>
+        <div class="lp-audio-prompt-sub">Optional spoken walkthrough — muted until you enable.</div>
+      </div>
+    </div>
+    <div class="lp-audio-prompt-actions">
+      <button type="button" class="lp-btn lp-btn-primary lp-btn-sm" id="lpEnableAudioBtn">Enable Sound</button>
+      <button type="button" class="lp-btn lp-btn-ghost lp-btn-sm" id="lpContinueMutedBtn">Continue Muted</button>
+    </div>
+  </aside>
+
+  <!-- Floating Narration Player -->
+  <div class="lp-audio-player" id="lpAudioPlayer" aria-live="polite" aria-label="Voice narration player">
+    <div class="lp-ap-top">
+      <div class="lp-ap-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="lp-ap-meta">
+        <div class="lp-ap-label" id="lpApLabel">Voice Ready</div>
+        <div class="lp-ap-title" id="lpApTitle">LEADPLAY Narration</div>
+      </div>
+      <button type="button" class="lp-ap-transcript-btn" id="lpApTranscriptBtn"
+        aria-expanded="false">Transcript</button>
+      <button type="button" class="lp-ap-close-btn" id="lpApClose" aria-label="Close voice popup and stop narration"
+        title="Close &amp; stop voice">✕</button>
+    </div>
+    <div class="lp-ap-controls">
+      <div class="lp-ap-btn-group">
+        <button type="button" class="lp-ap-btn is-primary" id="lpApPlayPause" aria-label="Play narration"></button>
+        <button type="button" class="lp-ap-btn" id="lpApReplay" aria-label="Replay narration" title="Replay">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+        </button>
+        <button type="button" class="lp-ap-btn" id="lpApStop" aria-label="Stop narration" title="Stop">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+          </svg>
+        </button>
+        <button type="button" class="lp-ap-btn" id="lpApMute" aria-label="Mute narration" title="Mute / Unmute">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+      </div>
+      <span class="lp-ap-status" id="lpApStatus">Web Speech API</span>
+    </div>
+    <div class="lp-ap-transcript" id="lpApTranscript"></div>
+  </div>
+
+  <div class="lp-modal-backdrop" id="lpLegalModal" aria-hidden="true">
+    <div class="lp-modal-card">
+      <div class="lp-modal-header">
+        <h3 class="lp-title-md" id="lpLegalModalTitle">Policy</h3><button type="button" class="lp-btn-icon"
+          data-modal-close>✕</button>
+      </div>
+      <div class="lp-modal-body" id="lpLegalModalBody"></div>
+    </div>
+  </div>
+  <div class="lp-modal-backdrop" id="lpOptOutModal" aria-hidden="true">
+    <div class="lp-modal-card">
+      <div class="lp-modal-header">
+        <h3 class="lp-title-md">Email Preferences / Opt-out</h3><button type="button" class="lp-btn-icon"
+          data-modal-close>✕</button>
+      </div>
+      <div class="lp-modal-body">
+        <form id="lpOptOutForm" novalidate><label class="lp-label" for="lpOptOutEmail">Business Email
+            Address</label><input type="email" id="lpOptOutEmail" class="lp-input mb-3" placeholder="name@company.com"
+            required><button type="submit" class="lp-btn lp-btn-primary lp-btn-sm">Submit Opt-out Request</button>
+          <div id="lpOptOutFeedback" class="lp-form-alert"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/audio-manager.js" defer></script>
+  <script src="assets/js/narration.js" defer></script>
+  <script src="assets/js/visualizations.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+  <script src="assets/js/consent.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+
+</html>

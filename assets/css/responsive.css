@@ -1,0 +1,140 @@
+/* ==========================================================================
+   LEADPLAY — Responsive Breakpoints (responsive.css)
+   Mobile-first cinematic adaptation
+   ========================================================================== */
+
+@media (max-width: 1199.98px) {
+  .lp-nav-links {
+    gap: 2px;
+  }
+  .lp-nav-link {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .lp-nav-links,
+  .lp-nav-cta-desktop {
+    display: none !important;
+  }
+  .lp-mobile-menu-btn {
+    display: inline-flex;
+  }
+  .lp-hero-scene-grid {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+    padding-top: calc(var(--lp-nav-height) + 18px) !important;
+    padding-bottom: 120px !important;
+    align-content: start !important;
+  }
+  .lp-hero-visual {
+    order: -1;
+    min-height: 290px !important;
+    max-height: 360px !important;
+  }
+  .lp-hero-content {
+    max-width: 100% !important;
+    text-align: left;
+  }
+  .lp-approach-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .lp-contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .lp-chapter-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .lp-chapter-grid.is-reverse .lp-chapter-visual {
+    order: -1;
+  }
+  .lp-tracker-kpis {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --lp-nav-height: 66px;
+    --lp-section-pad: 60px;
+  }
+  .lp-sound-toggle span.lp-sound-label {
+    display: none;
+  }
+  .lp-sound-toggle {
+    padding: 8px 11px;
+  }
+  .lp-hero-slider {
+    min-height: 100svh;
+    height: auto !important;
+  }
+  .lp-hero-visual {
+    min-height: 240px !important;
+    max-height: 300px !important;
+  }
+  .lp-hero-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.5rem) !important;
+  }
+  .lp-hero-controls {
+    padding: 12px 16px !important;
+    flex-wrap: wrap;
+    gap: 10px !important;
+  }
+  .lp-hero-progress-wrap {
+    order: -1;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .lp-audio-prompt {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-width: none;
+  }
+  .lp-audio-player {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+  .lp-tracker-bar {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 10px;
+  }
+  .lp-tracker-table-wrap {
+    overflow-x: auto;
+  }
+  .lp-service-card {
+    flex: 0 0 84vw !important;
+    max-width: 340px;
+  }
+  .lp-industry-card {
+    flex: 0 0 82vw !important;
+    max-width: 320px;
+  }
+  .lp-step-strip {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .lp-modal-card {
+    padding: 22px 20px;
+  }
+  .lp-dual-toggle {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .lp-hero-actions .lp-btn {
+    width: 100%;
+  }
+  .lp-step-strip {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .lp-tracker-kpis {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}

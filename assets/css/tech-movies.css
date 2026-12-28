@@ -1,0 +1,192 @@
+/* ==========================================================================
+   LEADPLAY — Real-Life Animated Story Mini-Movies (tech-movies.css)
+   GIF-like, looping 3-act real-world example players for technology.html.
+   Aligned with LEADPLAY #0B0B0F obsidian & #FF3B47 crimson theme.
+   ========================================================================== */
+
+.lp-movie-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background: #09090D;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  isolation: isolate;
+}
+
+.lp-movie-stage canvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lp-movie-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.20;
+  filter: saturate(1.05);
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.8s var(--lp-ease-out);
+}
+.lp-tech-card:hover .lp-movie-bg {
+  opacity: 0.30;
+  transform: scale(1.05);
+}
+
+.lp-movie-chrome-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.lp-movie-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(11, 11, 15, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  font-family: var(--lp-font-display);
+  font-size: 0.60rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+.lp-movie-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF3B47;
+  box-shadow: 0 0 8px #FF3B47;
+  animation: lp-pulse-dot 1.4s infinite ease-in-out;
+}
+.lp-movie-badge.is-tag {
+  color: #A1A1AA;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+.lp-movie-progress {
+  display: none !important;
+}
+
+/* B2B Workflow Scenario Selector Tabs */
+.lp-b2b-scenario-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 20px;
+  background: rgba(11, 11, 15, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lp-b2b-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #A1A1AA;
+  font-family: var(--lp-font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: all 0.22s ease;
+}
+
+.lp-b2b-tab:hover {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.lp-b2b-tab.is-active {
+  color: #FFFFFF;
+  background: rgba(255, 59, 71, 0.18);
+  border-color: #FF4D58;
+  box-shadow: 0 0 18px rgba(255, 59, 71, 0.24);
+}
+
+.lp-b2b-tab i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #71717A;
+}
+.lp-b2b-tab.is-active i {
+  background: #FF4D58;
+  box-shadow: 0 0 8px #FF4D58;
+}
+
+/* Full-width Heroic Gas Meter AI Billing Live Movie */
+.lp-meter-movie-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7.2;
+  min-height: 340px;
+  background: #08080C;
+  overflow: hidden;
+}
+.lp-meter-movie-wrap img.lp-meter-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.24;
+  pointer-events: none;
+}
+.lp-meter-movie-wrap canvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lp-meter-controls {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lp-meter-ctrl-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 11, 15, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-family: var(--lp-font-display);
+  font-size: 0.70rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+.lp-meter-ctrl-btn:hover {
+  border-color: #FF3B47;
+  background: rgba(255, 59, 71, 0.22);
+}
+
+@media (max-width: 767.98px) {
+  .lp-meter-movie-wrap {
+    aspect-ratio: 16 / 12;
+    min-height: 290px;
+  }
+}

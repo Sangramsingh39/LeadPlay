@@ -1,0 +1,924 @@
+/* ==========================================================================
+   LEADPLAY — Volumetric 3D Isometric Animated Dioramas (tech-dioramas.css)
+   Replaces flat outline SVGs with lush, GIF-like animated multi-layer
+   3D hardware/UI scenes aligned with LEADPLAY obsidian + crimson theme
+   plus realistic complementary enterprise colors (titanium, sapphire,
+   emerald, amber, ivory).
+   ========================================================================== */
+
+.lp-diorama-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 48%, rgba(255, 59, 71, 0.16) 0%, rgba(17, 17, 24, 0.85) 62%, #08080C 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  perspective: 900px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+/* Optional subtle real 3D render backdrop blended into dark studio */
+.lp-dio-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: blur(1.5px) saturate(1.1);
+  transform: scale(1.08);
+  transition: transform 0.8s var(--lp-ease-out), opacity 0.5s;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lp-tech-card:hover .lp-dio-bg {
+  opacity: 0.34;
+  transform: scale(1.14);
+}
+
+.lp-dio-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 78% 72% at 50% 48%, transparent 30%, rgba(8, 8, 12, 0.88) 100%),
+    linear-gradient(180deg, rgba(8, 8, 12, 0.22) 0%, transparent 25%, rgba(8, 8, 12, 0.55) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Subtle perspective grid floor giving true grounded 3D studio feel */
+.lp-dio-floor {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  bottom: -24%;
+  height: 62%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 26px 26px;
+  transform: rotateX(68deg);
+  mask-image: radial-gradient(ellipse 55% 65% at 50% 40%, #000 10%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 55% 65% at 50% 40%, #000 10%, transparent 80%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lp-dio-scene {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--lp-ease-out);
+}
+
+.lp-tech-card:hover .lp-dio-scene {
+  transform: scale(1.045) translateY(-2px);
+}
+
+/* Floating live badge pill in top-right corner of diorama */
+.lp-dio-chip {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(11, 11, 15, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  font-family: var(--lp-font-display);
+  font-size: 0.60rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #E4E4E7;
+}
+.lp-dio-chip i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #FF3B47;
+  box-shadow: 0 0 8px #FF3B47;
+  animation: lp-pulse-dot 1.8s infinite ease-in-out;
+}
+.lp-dio-chip.is-green i { background: #34D399; box-shadow: 0 0 8px #34D399; }
+.lp-dio-chip.is-blue i { background: #60A5FA; box-shadow: 0 0 8px #60A5FA; }
+.lp-dio-chip.is-amber i { background: #FBBF24; box-shadow: 0 0 8px #FBBF24; }
+
+/* Common 3D frosted metallic surfaces */
+.dio-glass-panel {
+  background: linear-gradient(155deg, rgba(44, 46, 58, 0.90) 0%, rgba(19, 20, 27, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 28px rgba(255, 59, 71, 0.10);
+  backdrop-filter: blur(10px);
+}
+
+/* ==========================================================================
+   01 — CORPORATE WEBSITE DEVELOPMENT (Desktop + Tablet + Mobile + Cursor)
+   ========================================================================== */
+.dio-web {
+  position: relative;
+  width: 280px;
+  height: 162px;
+}
+
+.dio-browser {
+  position: absolute;
+  left: 6px;
+  top: 12px;
+  width: 204px;
+  height: 132px;
+  border-radius: 11px;
+  overflow: hidden;
+  transform: rotateY(14deg) rotateX(6deg);
+  animation: dio-float-a 5.6s ease-in-out infinite;
+}
+
+.dio-win-bar {
+  height: 20px;
+  padding: 0 9px;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.dio-dot-r { width: 6px; height: 6px; border-radius: 50%; background: #FF5F57; }
+.dio-dot-y { width: 6px; height: 6px; border-radius: 50%; background: #FEBC2E; }
+.dio-dot-g { width: 6px; height: 6px; border-radius: 50%; background: #28C840; }
+.dio-url-pill {
+  flex: 1;
+  height: 8px;
+  margin-left: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.dio-web-canvas {
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dio-web-hero {
+  height: 52px;
+  border-radius: 7px;
+  background: linear-gradient(125deg, #3A1218 0%, #7F1D26 48%, #FF3B47 115%);
+  padding: 8px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  animation: dio-pulse-hero 4.8s ease-in-out infinite;
+}
+.dio-web-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.22) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: lp-shimmer-line 4.2s infinite ease-in-out;
+}
+.dio-web-hero-lines { display: flex; flex-direction: column; gap: 4px; width: 56%; }
+.dio-web-hero-lines b { display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.92); }
+.dio-web-hero-lines span { display: block; height: 4px; width: 78%; border-radius: 3px; background: rgba(255,255,255,0.52); }
+.dio-web-hero-lines em { display: block; height: 9px; width: 42%; border-radius: 99px; background: #FFFFFF; margin-top: 2px; font-style: normal; }
+.dio-web-hero-orb {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: linear-gradient(135deg, #60A5FA, #A78BFA);
+  box-shadow: 0 4px 14px rgba(96, 165, 250, 0.55);
+  border: 1px solid rgba(255,255,255,0.45);
+}
+
+.dio-web-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.dio-web-card {
+  height: 36px;
+  border-radius: 6px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: dio-block-snap 4.5s ease-in-out infinite;
+}
+.dio-web-card:nth-child(2) { animation-delay: 0.45s; }
+.dio-web-card:nth-child(3) { animation-delay: 0.9s; }
+.dio-web-card i { display: block; height: 12px; border-radius: 3px; background: linear-gradient(135deg, #60A5FA, #2563EB); }
+.dio-web-card:nth-child(2) i { background: linear-gradient(135deg, #34D399, #059669); }
+.dio-web-card:nth-child(3) i { background: linear-gradient(135deg, #FBBF24, #D97706); }
+.dio-web-card span { display: block; height: 4px; width: 82%; border-radius: 2px; background: rgba(255,255,255,0.32); }
+
+/* Floating companion Tablet + Phone */
+.dio-web-tablet {
+  position: absolute;
+  right: 36px;
+  bottom: 10px;
+  width: 68px;
+  height: 92px;
+  border-radius: 10px;
+  padding: 5px;
+  transform: rotateY(-18deg) rotateZ(4deg);
+  animation: dio-float-b 5.2s ease-in-out infinite;
+}
+.dio-web-tablet-scr {
+  width: 100%; height: 100%; border-radius: 6px;
+  background: #0F1016;
+  padding: 5px; display: flex; flex-direction: column; gap: 4px;
+}
+.dio-web-tablet-scr b { height: 28px; border-radius: 4px; background: linear-gradient(135deg, #FF4D58, #991B22); display: block; }
+.dio-web-tablet-scr span { height: 10px; border-radius: 3px; background: rgba(96,165,250,0.45); display: block; }
+.dio-web-tablet-scr em { height: 18px; border-radius: 3px; background: rgba(52,211,153,0.32); display: block; font-style: normal; }
+
+.dio-web-phone {
+  position: absolute;
+  right: 2px;
+  bottom: 6px;
+  width: 40px;
+  height: 70px;
+  border-radius: 9px;
+  padding: 3px;
+  background: linear-gradient(160deg, #3A3D4C, #14151C);
+  border: 1.4px solid rgba(255, 77, 88, 0.72);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 59, 71, 0.30);
+  transform: rotateY(-22deg) rotateZ(6deg);
+  animation: dio-float-a 4.4s 0.4s ease-in-out infinite;
+}
+.dio-web-phone-scr {
+  width: 100%; height: 100%; border-radius: 6px; background: #0C0D12; padding: 4px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.dio-web-phone-scr b { height: 20px; border-radius: 3px; background: linear-gradient(135deg, #FF4D58, #B81D24); display: block; }
+.dio-web-phone-scr span { height: 6px; border-radius: 2px; background: rgba(255,255,255,0.45); display: block; }
+.dio-web-phone-scr em { height: 12px; border-radius: 3px; background: rgba(96,165,250,0.42); display: block; margin-top: auto; font-style: normal; }
+
+/* Animated Cursor gliding across browser */
+.dio-cursor {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 8;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.8));
+  animation: dio-cursor-move 5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   02 — WEB APPLICATION DEVELOPMENT (SaaS Kanban + Live Chart + Gear)
+   ========================================================================== */
+.dio-webapp {
+  position: relative;
+  width: 280px;
+  height: 162px;
+}
+.dio-app-win {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  width: 238px;
+  height: 138px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  transform: rotateX(7deg) rotateY(-10deg);
+  animation: dio-float-b 6s ease-in-out infinite;
+}
+.dio-app-side {
+  background: rgba(8, 8, 12, 0.72);
+  border-right: 1px solid rgba(255,255,255,0.08);
+  padding: 10px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+.dio-app-side i {
+  width: 24px; height: 24px; border-radius: 7px; display: block;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.dio-app-side i.is-red { background: linear-gradient(135deg, #FF4D58, #B81D24); border-color: #FF8A91; box-shadow: 0 0 12px rgba(255,59,71,0.55); }
+.dio-app-side i.is-blue { background: rgba(96,165,250,0.28); border-color: rgba(96,165,250,0.5); }
+.dio-app-side i.is-green { background: rgba(52,211,153,0.28); border-color: rgba(52,211,153,0.5); }
+
+.dio-app-main { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.dio-app-top { display: flex; justify-content: space-between; align-items: center; }
+.dio-app-top b { height: 7px; width: 66px; border-radius: 4px; background: rgba(255,255,255,0.75); }
+.dio-app-toggle {
+  width: 30px; height: 15px; border-radius: 99px;
+  background: #34D399; position: relative;
+  box-shadow: 0 0 10px rgba(52,211,153,0.45);
+}
+.dio-app-toggle::after {
+  content: ''; position: absolute; right: 2px; top: 2px;
+  width: 11px; height: 11px; border-radius: 50%; background: #FFF;
+  animation: dio-toggle-slide 3.6s ease-in-out infinite;
+}
+
+.dio-kanban {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.dio-kb-col {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 7px;
+  padding: 5px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.dio-kb-card {
+  height: 18px; border-radius: 4px;
+  background: rgba(255,255,255,0.12);
+  border-left: 3px solid #60A5FA;
+}
+.dio-kb-card.is-r { border-left-color: #FF3B47; background: rgba(255,59,71,0.16); animation: dio-card-pop 3.2s infinite ease-in-out; }
+.dio-kb-card.is-g { border-left-color: #34D399; background: rgba(52,211,153,0.16); }
+.dio-kb-card.is-y { border-left-color: #FBBF24; background: rgba(251,191,36,0.16); }
+
+.dio-app-chart {
+  height: 36px; border-radius: 7px;
+  background: linear-gradient(180deg, rgba(96,165,250,0.12), rgba(15,16,22,0.5));
+  border: 1px solid rgba(96,165,250,0.22);
+  overflow: hidden;
+  padding: 2px 4px;
+}
+
+/* Floating 3D Gear Badge */
+.dio-gear-badge {
+  position: absolute;
+  right: 4px;
+  top: 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(140deg, #2563EB, #1E3A8A);
+  border: 1px solid rgba(147, 197, 253, 0.65);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.65), 0 0 22px rgba(59,130,246,0.45);
+  display: flex; align-items: center; justify-content: center;
+  animation: dio-float-a 4s ease-in-out infinite;
+}
+.dio-gear-badge svg { animation: lp-orbit-spin 8s linear infinite; color: #FFFFFF; }
+
+.dio-float-pill-sm {
+  position: absolute;
+  left: 2px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.65);
+  backdrop-filter: blur(8px);
+  font-family: var(--lp-font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #A7F3D0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  animation: dio-float-a 4.8s 0.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   03 — MOBILE APPLICATION DEVELOPMENT (Dual 3D Smartphones + Toast + Touch)
+   ========================================================================== */
+.dio-mobile {
+  position: relative;
+  width: 260px;
+  height: 168px;
+}
+.dio-phone-frame {
+  position: absolute;
+  width: 78px;
+  height: 146px;
+  border-radius: 16px;
+  padding: 4px;
+  background: linear-gradient(150deg, #4B5563 0%, #1F202A 35%, #0D0E14 100%);
+  border: 1.5px solid rgba(255,255,255,0.28);
+  box-shadow: 0 20px 36px rgba(0,0,0,0.82);
+}
+.dio-phone-left {
+  left: 42px;
+  top: 14px;
+  transform: rotateY(22deg) rotateZ(-8deg);
+  animation: dio-float-b 5s ease-in-out infinite;
+}
+.dio-phone-right {
+  right: 40px;
+  top: 8px;
+  border-color: rgba(255, 77, 88, 0.80);
+  box-shadow: 0 24px 42px rgba(0,0,0,0.85), 0 0 26px rgba(255,59,71,0.34);
+  transform: rotateY(-18deg) rotateZ(5deg);
+  animation: dio-float-a 4.6s ease-in-out infinite;
+}
+.dio-phone-screen {
+  width: 100%; height: 100%; border-radius: 12px;
+  background: #0C0D12;
+  padding: 10px 6px 6px;
+  position: relative;
+  overflow: hidden;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.dio-phone-notch {
+  position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+  width: 22px; height: 4px; border-radius: 99px; background: #262730;
+}
+.dio-app-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-top: 6px;
+}
+.dio-app-tile {
+  aspect-ratio: 1; border-radius: 7px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.dio-app-tile.c1 { background: linear-gradient(135deg, #FF4D58, #B81D24); }
+.dio-app-tile.c2 { background: linear-gradient(135deg, #60A5FA, #2563EB); }
+.dio-app-tile.c3 { background: linear-gradient(135deg, #34D399, #059669); }
+.dio-app-tile.c4 { background: linear-gradient(135deg, #FBBF24, #D97706); }
+
+.dio-phone-hero {
+  margin-top: 6px;
+  height: 48px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3B0E14, #E63946);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.dio-phone-hero::after {
+  content: ''; width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid #FFFFFF; background: rgba(255,255,255,0.22);
+  animation: lp-pulse-dot 2s infinite ease-in-out;
+}
+.dio-phone-cta {
+  margin-top: auto;
+  height: 16px; border-radius: 99px;
+  background: linear-gradient(90deg, #FF3B47, #FF6B74);
+  box-shadow: 0 0 12px rgba(255,59,71,0.6);
+}
+.dio-mob-toast {
+  position: absolute;
+  left: 8px;
+  top: 26px;
+  z-index: 6;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(20, 22, 30, 0.94);
+  border: 1px solid rgba(52, 211, 153, 0.6);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.7);
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--lp-font-display);
+  font-size: 0.60rem; font-weight: 700; color: #FFFFFF;
+  animation: dio-toast-pop 4.4s ease-in-out infinite;
+}
+.dio-mob-toast i { width: 8px; height: 8px; border-radius: 50%; background: #34D399; display: block; }
+
+.dio-mob-badge-r {
+  position: absolute; right: 6px; bottom: 20px; z-index: 6;
+  padding: 5px 9px; border-radius: 9px;
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  border: 1px solid rgba(147,197,253,0.6);
+  font-family: var(--lp-font-display);
+  font-size: 0.58rem; font-weight: 700; color: #FFFFFF;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.65);
+  animation: dio-float-b 4.2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   04 — CUSTOM BUSINESS PORTALS (3D Access Vault + Auth Scan + Keycard)
+   ========================================================================== */
+.dio-portal {
+  position: relative;
+  width: 268px;
+  height: 162px;
+}
+.dio-portal-card {
+  position: absolute;
+  left: 34px;
+  top: 16px;
+  width: 200px;
+  height: 130px;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  transform: rotateX(8deg) rotateY(8deg);
+  animation: dio-float-a 5.4s ease-in-out infinite;
+}
+.dio-vault-shield {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(145deg, #FF4D58 0%, #991B22 100%);
+  border: 1.5px solid rgba(255,255,255,0.5);
+  box-shadow: 0 0 26px rgba(255, 59, 71, 0.55), 0 10px 20px rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  color: #FFFFFF;
+}
+.dio-portal-bar {
+  width: 100%; height: 10px; border-radius: 5px;
+  background: rgba(255,255,255,0.10);
+  position: relative; overflow: hidden;
+}
+.dio-portal-bar::after {
+  content: ''; position: absolute; inset: 0; width: 65%;
+  background: linear-gradient(90deg, #60A5FA, #34D399);
+  border-radius: 5px;
+  animation: dio-progress-pulse 3.8s ease-in-out infinite;
+}
+.dio-portal-btn {
+  width: 68%; height: 18px; border-radius: 99px;
+  background: linear-gradient(90deg, #34D399, #10B981);
+  color: #052E16;
+  font-family: var(--lp-font-display);
+  font-size: 0.60rem; font-weight: 800; letter-spacing: 0.08em;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 16px rgba(52,211,153,0.45);
+}
+.dio-portal-scan {
+  position: absolute; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, #34D399, #FFFFFF, #34D399, transparent);
+  box-shadow: 0 0 14px 2px rgba(52,211,153,0.8);
+  animation: lp-scan-sweep 3.4s ease-in-out infinite;
+}
+.dio-keycard {
+  position: absolute; right: 6px; bottom: 16px;
+  width: 68px; height: 42px; border-radius: 8px;
+  background: linear-gradient(135deg, #2563EB, #1E40AF);
+  border: 1px solid rgba(191,219,254,0.65);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.75);
+  padding: 6px;
+  display: flex; align-items: center; gap: 6px;
+  transform: rotateZ(8deg);
+  animation: dio-float-b 4.4s ease-in-out infinite;
+}
+.dio-keycard-av {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: linear-gradient(135deg, #FBBF24, #F59E0B);
+  border: 1.5px solid #FFFFFF; flex-shrink: 0;
+}
+.dio-keycard-lines { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.dio-keycard-lines b { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.85); display: block; }
+.dio-keycard-lines span { height: 3px; width: 70%; border-radius: 2px; background: rgba(255,255,255,0.45); display: block; }
+
+/* ==========================================================================
+   05 — DASHBOARDS & REPORTING SYSTEMS (3D Beveled Multi-Color Cockpit)
+   ========================================================================== */
+.dio-dash {
+  position: relative;
+  width: 280px;
+  height: 162px;
+}
+.dio-dash-board {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  width: 238px;
+  height: 138px;
+  border-radius: 13px;
+  padding: 12px;
+  transform: rotateX(8deg) rotateY(-8deg);
+  animation: dio-float-b 5.5s ease-in-out infinite;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.dio-dash-kpis {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+}
+.dio-mini-kpi {
+  padding: 5px 6px; border-radius: 6px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+.dio-mini-kpi span { display: block; height: 3px; width: 60%; border-radius: 2px; background: rgba(255,255,255,0.35); margin-bottom: 4px; }
+.dio-mini-kpi b { display: block; font-family: var(--lp-font-display); font-size: 0.68rem; color: #FFFFFF; line-height: 1; }
+.dio-mini-kpi.is-r b { color: #FF7B83; }
+.dio-mini-kpi.is-g b { color: #6EE7B7; }
+.dio-mini-kpi.is-b b { color: #93C5FD; }
+
+.dio-bars-3d {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 76px;
+  padding-top: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+.dio-bar-col {
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 0 14px rgba(0,0,0,0.4);
+  animation: dio-bar-breathe 3.8s ease-in-out infinite;
+}
+.dio-bar-col.b1 { height: 38%; background: linear-gradient(180deg, #94A3B8, #334155); animation-delay: 0s; }
+.dio-bar-col.b2 { height: 58%; background: linear-gradient(180deg, #60A5FA, #1D4ED8); animation-delay: 0.3s; }
+.dio-bar-col.b3 { height: 48%; background: linear-gradient(180deg, #FBBF24, #B45309); animation-delay: 0.6s; }
+.dio-bar-col.b4 { height: 82%; background: linear-gradient(180deg, #FF4D58, #991B22); box-shadow: 0 0 18px rgba(255,59,71,0.5); animation-delay: 0.9s; }
+.dio-bar-col.b5 { height: 68%; background: linear-gradient(180deg, #34D399, #047857); animation-delay: 1.2s; }
+.dio-bar-col.b6 { height: 94%; background: linear-gradient(180deg, #FF6B74, #B81D24); box-shadow: 0 0 20px rgba(255,59,71,0.55); animation-delay: 1.5s; }
+
+.dio-donut-fab {
+  position: absolute;
+  right: 4px; bottom: 8px;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: #14151D;
+  border: 1.5px solid rgba(255,255,255,0.22);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.75);
+  display: flex; align-items: center; justify-content: center;
+  animation: dio-float-a 4.2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   06 — AI INTEGRATION (3D Neural Core Processor + Glowing App Nodes)
+   ========================================================================== */
+.dio-ai {
+  position: relative;
+  width: 280px;
+  height: 162px;
+}
+.dio-ai-core {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%) rotateX(18deg);
+  width: 78px; height: 78px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #2B2D3C 0%, #14141B 100%);
+  border: 2px solid #FF4D58;
+  box-shadow:
+    0 0 38px rgba(255, 59, 71, 0.62),
+    0 16px 32px rgba(0,0,0,0.8),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 4;
+  animation: dio-core-pulse 3s ease-in-out infinite;
+}
+.dio-ai-core strong {
+  font-family: var(--lp-font-display);
+  font-size: 1.15rem; font-weight: 800; color: #FFFFFF; letter-spacing: 0.08em;
+  text-shadow: 0 0 14px rgba(255, 77, 88, 0.9);
+}
+.dio-ai-core span {
+  font-size: 0.50rem; letter-spacing: 0.14em; color: #FCA5A5; text-transform: uppercase;
+}
+.dio-ai-ring {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 118px; height: 118px;
+  margin: -59px 0 0 -59px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 77, 88, 0.55);
+  animation: lp-orbit-spin 12s linear infinite;
+  z-index: 2;
+}
+.dio-ai-node {
+  position: absolute;
+  z-index: 5;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-family: var(--lp-font-display);
+  font-size: 0.60rem; font-weight: 700; color: #FFFFFF;
+  display: flex; align-items: center; gap: 5px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.72);
+}
+.dio-ai-node.n1 { left: 12px; top: 18px; background: linear-gradient(135deg, #2563EB, #1E3A8A); border: 1px solid rgba(147,197,253,0.6); animation: dio-float-a 4s ease-in-out infinite; }
+.dio-ai-node.n2 { left: 10px; bottom: 18px; background: linear-gradient(135deg, #059669, #065F46); border: 1px solid rgba(110,231,183,0.6); animation: dio-float-b 4.5s ease-in-out infinite; }
+.dio-ai-node.n3 { right: 12px; top: 18px; background: linear-gradient(135deg, #D97706, #92400E); border: 1px solid rgba(252,211,77,0.6); animation: dio-float-b 4.2s 0.4s ease-in-out infinite; }
+.dio-ai-node.n4 { right: 10px; bottom: 18px; background: linear-gradient(135deg, #7C3AED, #4C1D95); border: 1px solid rgba(196,181,253,0.6); animation: dio-float-a 4.8s 0.2s ease-in-out infinite; }
+
+/* ==========================================================================
+   07 — AI-POWERED BUSINESS AUTOMATION (Manual Doc → AI Engine → Auto Output)
+   ========================================================================== */
+.dio-auto {
+  position: relative;
+  width: 280px;
+  height: 158px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 14px;
+}
+.dio-auto-box {
+  width: 66px; height: 76px; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  font-family: var(--lp-font-display); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #E4E4E7;
+  z-index: 4;
+}
+.dio-auto-box.is-in { background: linear-gradient(155deg, #2C3040, #161822); border: 1px solid rgba(255,255,255,0.24); box-shadow: 0 12px 24px rgba(0,0,0,0.65); }
+.dio-auto-box.is-ai {
+  width: 74px; height: 84px;
+  background: linear-gradient(145deg, #E63946, #7F1D26);
+  border: 1.5px solid rgba(255,255,255,0.6);
+  box-shadow: 0 0 32px rgba(255,59,71,0.58), 0 14px 28px rgba(0,0,0,0.75);
+  color: #FFFFFF;
+}
+.dio-auto-box.is-ai svg { animation: lp-orbit-spin 7s linear infinite; }
+.dio-auto-box.is-out {
+  background: linear-gradient(145deg, #059669, #064E3B);
+  border: 1px solid rgba(110,231,183,0.65);
+  box-shadow: 0 0 24px rgba(52,211,153,0.40), 0 12px 24px rgba(0,0,0,0.65);
+  color: #ECFDF5;
+}
+.dio-auto-packet {
+  position: absolute;
+  top: 50%;
+  width: 12px; height: 12px; margin-top: -6px;
+  border-radius: 4px;
+  background: #60A5FA;
+  box-shadow: 0 0 12px #60A5FA;
+  z-index: 3;
+  animation: dio-packet-run 2.8s linear infinite;
+}
+.dio-auto-packet.p2 { animation-delay: 1.4s; }
+
+/* ==========================================================================
+   08 — CUSTOM SOFTWARE DEVELOPMENT (3D Code Editor + Layered Stack Slabs)
+   ========================================================================== */
+.dio-code {
+  position: relative;
+  width: 280px;
+  height: 162px;
+}
+.dio-ide {
+  position: absolute;
+  left: 14px; top: 14px;
+  width: 184px; height: 132px;
+  border-radius: 12px;
+  overflow: hidden;
+  transform: rotateY(14deg) rotateX(6deg);
+  animation: dio-float-a 5.6s ease-in-out infinite;
+}
+.dio-ide-lines {
+  padding: 10px 11px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.dio-cl { display: flex; gap: 5px; align-items: center; }
+.dio-cl i { height: 6px; border-radius: 3px; display: block; animation: dio-code-type 3.6s ease-in-out infinite; }
+.dio-cl.l2 { padding-left: 12px; }
+.dio-cl.l3 { padding-left: 22px; }
+.dio-cl i.t-r { background: #FF5C67; }
+.dio-cl i.t-b { background: #60A5FA; }
+.dio-cl i.t-g { background: #34D399; }
+.dio-cl i.t-y { background: #FBBF24; }
+.dio-cl i.t-w { background: rgba(255,255,255,0.45); }
+
+.dio-stack {
+  position: absolute;
+  right: 14px; bottom: 26px;
+  width: 82px; height: 108px;
+  display: flex; flex-direction: column; justify-content: center; gap: 3px;
+}
+.dio-slab {
+  height: 22px;
+  border-radius: 6px;
+  margin-top: 0px;
+  transform: rotateX(46deg) rotateZ(-22deg);
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.65);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--lp-font-display); font-size: 0.56rem; font-weight: 800; letter-spacing: 0.06em; color: #FFFFFF;
+  animation: dio-slab-lev 4s ease-in-out infinite;
+}
+.dio-slab.s1 { background: linear-gradient(135deg, #FF4D58, #B81D24); z-index: 4; animation-delay: 0s; }
+.dio-slab.s2 { background: linear-gradient(135deg, #60A5FA, #2563EB); z-index: 3; animation-delay: 0.25s; }
+.dio-slab.s3 { background: linear-gradient(135deg, #34D399, #059669); z-index: 2; animation-delay: 0.5s; }
+.dio-slab.s4 { background: linear-gradient(135deg, #A78BFA, #6D28D9); z-index: 1; animation-delay: 0.75s; }
+
+/* ==========================================================================
+   09 — API & THIRD-PARTY INTEGRATIONS (Glowing Hub + Multi-Color Data Sync)
+   ========================================================================== */
+.dio-api {
+  position: relative;
+  width: 280px;
+  height: 158px;
+}
+.dio-api-box {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 68px; height: 74px;
+  border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  font-family: var(--lp-font-display); font-size: 0.58rem; font-weight: 700; color: #FFFFFF;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.75);
+  z-index: 4;
+}
+.dio-api-box.left {
+  left: 14px;
+  background: linear-gradient(145deg, #2563EB, #1E3A8A);
+  border: 1.5px solid rgba(147,197,253,0.7);
+  animation: dio-float-a 4.8s ease-in-out infinite;
+}
+.dio-api-box.right {
+  right: 14px;
+  background: linear-gradient(145deg, #059669, #065F46);
+  border: 1.5px solid rgba(110,231,183,0.7);
+  animation: dio-float-b 4.8s ease-in-out infinite;
+}
+.dio-api-hub {
+  position: absolute;
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(145deg, #FF4D58, #991B22);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 34px rgba(255,59,71,0.72), 0 14px 28px rgba(0,0,0,0.75);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--lp-font-display); font-size: 0.72rem; font-weight: 800; color: #FFFFFF;
+  z-index: 5;
+  animation: dio-core-pulse 2.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   10 — WEBSITE OPTIMIZATION (Speedometer 98 Score + Fast Glass Browser)
+   ========================================================================== */
+.dio-opt {
+  position: relative;
+  width: 280px;
+  height: 162px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.dio-gauge-card {
+  width: 118px; height: 118px;
+  border-radius: 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative;
+  animation: dio-float-a 4.6s ease-in-out infinite;
+}
+.dio-gauge-val {
+  position: absolute;
+  top: 52%; left: 50%; transform: translate(-50%, -44%);
+  font-family: var(--lp-font-display);
+  font-size: 1.55rem; font-weight: 800; color: #FFFFFF;
+  line-height: 1;
+}
+.dio-gauge-sub {
+  position: absolute; bottom: 14px;
+  font-family: var(--lp-font-display);
+  font-size: 0.56rem; font-weight: 700; letter-spacing: 0.12em; color: #34D399;
+  text-transform: uppercase;
+}
+.dio-vitals-stack {
+  width: 122px; display: flex; flex-direction: column; gap: 8px;
+  animation: dio-float-b 5s ease-in-out infinite;
+}
+.dio-vital {
+  padding: 7px 10px; border-radius: 9px;
+  background: rgba(20, 22, 30, 0.90);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.55);
+}
+.dio-vital-top {
+  display: flex; justify-content: space-between;
+  font-family: var(--lp-font-display); font-size: 0.58rem; font-weight: 700; color: #E4E4E7;
+  margin-bottom: 4px;
+}
+.dio-vital-bar { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.10); overflow: hidden; }
+.dio-vital-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #34D399, #10B981); }
+.dio-vital-bar.is-b i { background: linear-gradient(90deg, #60A5FA, #3B82F6); }
+.dio-vital-bar.is-r i { background: linear-gradient(90deg, #FF4D58, #E63946); }
+
+/* Keyframes */
+@keyframes dio-float-a { 0%,100%{ transform: translateY(0px); } 50%{ transform: translateY(-6px); } }
+@keyframes dio-float-b { 0%,100%{ transform: translateY(2px); } 50%{ transform: translateY(-5px); } }
+@keyframes dio-pulse-hero { 0%,100%{ filter: brightness(1); } 50%{ filter: brightness(1.16); } }
+@keyframes dio-block-snap { 0%,100%{ transform: translateY(0); opacity: 0.92; } 50%{ transform: translateY(-2px); opacity: 1; } }
+@keyframes dio-cursor-move {
+  0%,100%{ left: 54px; top: 68px; }
+  35%{ left: 138px; top: 52px; }
+  70%{ left: 112px; top: 106px; }
+}
+@keyframes dio-toggle-slide { 0%,45%{ transform: translateX(0); } 55%,95%{ transform: translateX(-14px); } 100%{ transform: translateX(0); } }
+@keyframes dio-card-pop { 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.06); } }
+@keyframes dio-toast-pop { 0%,15%{ transform: translateY(8px); opacity: 0; } 25%,80%{ transform: translateY(0); opacity: 1; } 90%,100%{ transform: translateY(-6px); opacity: 0; } }
+@keyframes dio-progress-pulse { 0%{ width: 22%; } 50%{ width: 92%; } 100%{ width: 22%; } }
+@keyframes dio-bar-breathe { 0%,100%{ transform: scaleY(1); transform-origin: bottom; } 50%{ transform: scaleY(0.82); transform-origin: bottom; } }
+@keyframes dio-core-pulse { 0%,100%{ box-shadow: 0 0 32px rgba(255,59,71,0.52), 0 14px 28px rgba(0,0,0,0.75); } 50%{ box-shadow: 0 0 52px rgba(255,59,71,0.88), 0 14px 28px rgba(0,0,0,0.75); } }
+@keyframes dio-packet-run {
+  0%{ left: 72px; opacity: 0; background: #60A5FA; }
+  12%{ opacity: 1; }
+  48%{ left: 136px; background: #FF4D58; box-shadow: 0 0 14px #FF4D58; }
+  85%{ opacity: 1; background: #34D399; box-shadow: 0 0 14px #34D399; }
+  100%{ left: 204px; opacity: 0; }
+}
+@keyframes dio-code-type { 0%,100%{ opacity: 1; } 50%{ opacity: 0.45; } }
+@keyframes dio-slab-lev { 0%,100%{ transform: rotateX(46deg) rotateZ(-22deg) translateY(0px); } 50%{ transform: rotateX(46deg) rotateZ(-22deg) translateY(-4px); } }
