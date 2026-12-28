@@ -676,24 +676,72 @@ body.lp-theme-light .lp-approach-stage.is-rich-stage {
   }
 }
 
-/* F1-Style Tracker Card — Keep sleek dark obsidian console inside white page */
+/* Light-Theme Campaign Tracker Console — Clean White + Soft Grey + Signature Red Badges */
 body.lp-theme-light .lp-tracker-shell {
-  box-shadow: 0 28px 72px rgba(15, 15, 15, 0.18), 0 0 40px rgba(255, 59, 71, 0.10);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9FAFB 100%);
+  border: 1px solid rgba(255, 59, 71, 0.24);
+  box-shadow: 0 22px 60px rgba(15, 15, 15, 0.09), 0 0 32px rgba(255, 59, 71, 0.06);
+}
+body.lp-theme-light .lp-tracker-bar {
+  background: linear-gradient(90deg, #FFF5F6 0%, #FFFFFF 50%, #FFF5F6 100%);
+  border-bottom: 1px solid rgba(15, 15, 15, 0.08);
+}
+body.lp-theme-light .lp-tracker-body {
+  background: transparent;
+}
+body.lp-theme-light .lp-kpi-tile {
+  background: #FFFFFF;
+  border-color: rgba(15, 15, 15, 0.09);
+  box-shadow: 0 6px 20px rgba(15, 15, 15, 0.04);
+}
+body.lp-theme-light .lp-kpi-label {
+  color: #52525B;
 }
 body.lp-theme-light .lp-tracker-shell h1,
 body.lp-theme-light .lp-tracker-shell h2,
 body.lp-theme-light .lp-tracker-shell h3,
 body.lp-theme-light .lp-tracker-shell h4,
 body.lp-theme-light .lp-tracker-shell .lp-kpi-val {
-  color: #FFFFFF;
+  color: #0F0F0F;
+}
+body.lp-theme-light .lp-kpi-meter {
+  background: rgba(15, 15, 15, 0.08);
+}
+body.lp-theme-light .lp-tracker-chart-box {
+  background: #FFFFFF;
+  border-color: rgba(15, 15, 15, 0.09);
+  box-shadow: 0 6px 18px rgba(15, 15, 15, 0.03);
+}
+body.lp-theme-light .lp-tracker-table th {
+  color: #52525B;
+  border-bottom-color: rgba(15, 15, 15, 0.12);
+}
+body.lp-theme-light .lp-tracker-table td {
+  color: #27272A;
+  border-bottom-color: rgba(15, 15, 15, 0.07);
+}
+body.lp-theme-light .lp-status-pill {
+  background: rgba(255, 59, 71, 0.10);
+  color: #B81D24;
+  border-color: rgba(255, 59, 71, 0.28);
+}
+body.lp-theme-light .lp-status-pill.is-cool {
+  background: rgba(37, 99, 235, 0.08);
+  color: #1D4ED8;
+  border-color: rgba(37, 99, 235, 0.24);
+}
+body.lp-theme-light .lp-status-pill.is-ok {
+  background: rgba(5, 150, 105, 0.09);
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.25);
 }
 body.lp-theme-light .lp-tracker-shell p {
-  color: #A1A1AA;
+  color: #6B7280 !important;
 }
 body.lp-theme-light .lp-tracker-shell .lp-tag-illustrative {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #D4D4D8;
+  background: #F4F4F5;
+  border-color: rgba(15, 15, 15, 0.12);
+  color: #3F3F46;
 }
 
 /* Industries & World Map */
@@ -707,22 +755,23 @@ body.lp-theme-light .lp-industry-card:hover {
   box-shadow: 0 18px 38px rgba(15, 15, 15, 0.11);
 }
 
-/* Keep dark atlas map container crisp so red country arcs pop */
+/* Light-Theme World Map Card — Crisp White + Cool Grey Continents + Crimson Target Markets */
 body.lp-theme-light .lp-world-map-card {
-  border-color: rgba(15, 15, 15, 0.14);
-  box-shadow: 0 24px 60px rgba(15, 15, 15, 0.14);
+  background: radial-gradient(ellipse at 50% 42%, rgba(255, 59, 71, 0.06), #FFFFFF 72%);
+  border: 1px solid rgba(15, 15, 15, 0.10);
+  box-shadow: 0 20px 52px rgba(15, 15, 15, 0.08);
 }
 body.lp-theme-light .lp-world-map-card h3,
 body.lp-theme-light .lp-world-map-card .lp-title-md {
-  color: #FFFFFF;
+  color: #0F0F0F;
 }
 body.lp-theme-light .lp-world-map-card p {
-  color: #A1A1AA !important;
+  color: #52525B !important;
 }
 body.lp-theme-light .lp-world-map-card .lp-tag-illustrative {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #D4D4D8;
+  background: #F4F4F5;
+  border-color: rgba(15, 15, 15, 0.12);
+  color: #3F3F46;
 }
 
 /* Render Frames */
@@ -1260,27 +1309,55 @@ body.lp-theme-light .lp-check input[type="checkbox"] {
 }
 
 @media (max-width: 767.98px) {
+  body.lp-theme-light .lp-hero-slider {
+    height: auto !important;
+    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+    overflow: visible !important;
+  }
+  body.lp-theme-light .lp-hero-stage {
+    height: auto !important;
+    min-height: 0 !important;
+  }
   body.lp-theme-light .lp-scene {
     align-items: flex-start;
   }
+  body.lp-theme-light .lp-scene.is-active {
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
   body.lp-theme-light .lp-hero-scene-grid {
     padding-top: calc(var(--lp-nav-height) + 8px) !important;
-    padding-bottom: 162px !important;
+    padding-bottom: 18px !important;
     height: auto !important;
+    min-height: 0 !important;
     gap: 12px !important;
   }
+  body.lp-theme-light .lp-hero-controls {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    padding: 12px 16px 18px !important;
+    background: #FFFFFF !important;
+    border-top: 1px solid rgba(15, 15, 15, 0.08) !important;
+    z-index: 6;
+  }
   body.lp-theme-light .lp-hero-float-img {
-    max-height: 205px;
+    max-height: 190px;
     width: auto;
     margin: 0 auto;
   }
   body.lp-theme-light .lp-hero-title {
-    font-size: clamp(1.85rem, 8.2vw, 2.35rem);
+    font-size: clamp(1.75rem, 7.6vw, 2.25rem);
     margin-bottom: 8px;
   }
   body.lp-theme-light .lp-hero-subtitle {
-    font-size: 0.92rem;
-    margin-bottom: 14px;
+    font-size: 0.90rem;
+    margin-bottom: 12px;
   }
   body.lp-theme-light .lp-hero-ctas {
     gap: 8px;

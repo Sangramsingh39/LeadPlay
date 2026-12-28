@@ -37,6 +37,7 @@
       this.hoverTimer = null;
       this.sectionTimer = null;
       this.playedSections = new Set();
+      this.autoDismissed = false;
       this.voices = [];
       this.selectedVoice = null;
       this.listeners = new Set();
@@ -79,29 +80,31 @@
         const list = window.speechSynthesis.getVoices() || [];
         if (!list.length) return;
         this.voices = list;
-        // Prefer natural/calm English business voice
-        const preferred = [
-          'Google UK English Female',
-          'Google US English',
-          'Microsoft Aria Online (Natural) - English (United States)',
-          'Microsoft Guy Online (Natural) - English (United States)',
-          'Samantha',
-          'Daniel',
-          'Karen',
-          'Moira'
-        ];
-        for (const name of preferred) {
-          const found = list.find((v) => v.name === name);
-          if (found) {
-            this.selectedVoice = found;
-            return;
-          }
-        }
-        this.selectedVoice =
-          list.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-gb')) ||
-          list.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-us')) ||
-          list.find((v) => v.lang && v.lang.toLowerCase().startsWith('en')) ||
-          list[0];
+
+        // Rank voices to pick the warmest, softest, most natural human-like English voice
+        const scoreVoice = (v) => {
+          const n = (v.name || '').toLowerCase();
+          const l = (v.lang || '').toLowerCase();
+          if (!l.startsWith('en')) return -100;
+          let score = 0;
+          // Strongly prefer neural / natural / enhanced / studio voices
+          if (n.includes('natural')) score += 60;
+          if (n.includes('neural')) score += 55;
+          if (n.includes('online')) score += 45;
+          if (n.includes('enhanced') || n.includes('premium') || n.includes('siri')) score += 45;
+          // Warm conversational female / soft business voices
+          if (/aria|jenny|ava|emma|sonia|libby|natasha|samantha|serena|karen|moira|tessa|allison|google uk english female/.test(n)) score += 32;
+          if (n.includes('google us english')) score += 26;
+          if (n.includes('google')) score += 15;
+          if (l.startsWith('en-gb') || l.startsWith('en-au')) score += 6;
+          if (l.startsWith('en-us')) score += 5;
+          // Deprioritize older robotic desktop voices
+          if (/espeak|festival|david|mark|george|richard|zira|hazel/.test(n)) score -= 28;
+          return score;
+        };
+
+        const ranked = [...list].sort((a, b) => scoreVoice(b) - scoreVoice(a));
+        this.selectedVoice = ranked[0] || list[0];
       } catch (e) {
         /* ignore */
       }
@@ -130,7 +133,8 @@
         currentId: this.currentId,
         currentTitle: this.currentTitle,
         currentText: this.currentText,
-        currentSource: this.currentSource
+        currentSource: this.currentSource,
+        autoDismissed: this.autoDismissed
       };
     }
 
@@ -144,6 +148,7 @@
         this.stop(false);
       } else {
         this.lastManualStopId = null;
+        this.autoDismissed = false;
       }
       this._emit();
     }
@@ -152,21 +157,41 @@
       this.setPreference(!this.enabled);
     }
 
+    dismiss() {
+      // Closing the voice popup blocks ALL auto-narration (slides, scroll, hover)
+      // until page refresh or an explicit user click on a Listen / Play button.
+      this.autoDismissed = true;
+      this.cancelHover();
+      this.cancelSectionTimer();
+      this._stopInternal();
+      this.isPlaying = false;
+      this.isPaused = false;
+      if (this.currentId) this.lastManualStopId = this.currentId;
+      this._emit();
+    }
+
     play({ id, title, text, source = 'manual', force = false }) {
       if (!text) return;
 
       // Respect autoplay/mute for automatic triggers
       if (source !== 'manual' && !this.enabled) return;
 
+      // Once user closed the voice popup, NEVER auto-reopen or auto-speak
+      // on slide change, scroll, or hover — only on explicit Listen click or refresh.
+      if (source !== 'manual' && this.autoDismissed) return;
+
       // If user explicitly stopped this item, do not immediately auto-replay
       if (source !== 'manual' && this.lastManualStopId === id && !force) return;
 
-      // Explicit manual play enables sound smoothly
-      if (source === 'manual' && !this.enabled) {
-        this.enabled = true;
-        this.pref = 'enabled';
-        this._savePref('enabled');
+      // Explicit manual play enables sound smoothly and clears dismissal lock
+      if (source === 'manual') {
+        this.autoDismissed = false;
         this.lastManualStopId = null;
+        if (!this.enabled) {
+          this.enabled = true;
+          this.pref = 'enabled';
+          this._savePref('enabled');
+        }
       }
 
       // Avoid restarting identical currently playing narration from non-manual triggers
@@ -201,11 +226,15 @@
       }
 
       try {
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.rate = cfg.speechRate || 0.96;
-        utter.pitch = cfg.speechPitch || 1.0;
-        utter.volume = cfg.speechVolume || 0.95;
-        utter.lang = cfg.preferredLang || 'en-US';
+        // Gentle phrasing adjustment for softer, more natural human-like pauses
+        const softened = String(text)
+          .replace(/\s*—\s*/g, ', ')
+          .replace(/\s*\.\s+/g, '.  ');
+        const utter = new SpeechSynthesisUtterance(softened);
+        utter.rate = 0.90;
+        utter.pitch = 1.03;
+        utter.volume = 0.94;
+        utter.lang = (this.selectedVoice && this.selectedVoice.lang) || cfg.preferredLang || 'en-US';
         if (this.selectedVoice) utter.voice = this.selectedVoice;
 
         utter.onstart = () => {
@@ -354,10 +383,11 @@
     }
 
     scheduleHover(payload) {
-      if (!this.enabled) return;
+      if (!this.enabled || this.autoDismissed) return;
       if (this.currentSource === 'manual' && this.isPlaying) return;
       this.cancelHover();
       this.hoverTimer = setTimeout(() => {
+        if (!this.enabled || this.autoDismissed) return;
         this.play({ ...payload, source: 'hover' });
       }, cfg.hoverDelayMs || 700);
     }
@@ -377,12 +407,12 @@
     }
 
     scheduleSection(payload) {
-      if (!this.enabled) return;
+      if (!this.enabled || this.autoDismissed) return;
       if (this.currentSource === 'manual' && this.isPlaying) return;
       if (this.playedSections.has(payload.id)) return;
       this.cancelSectionTimer();
       this.sectionTimer = setTimeout(() => {
-        if (!this.enabled) return;
+        if (!this.enabled || this.autoDismissed) return;
         if (this.currentSource === 'manual' && this.isPlaying) return;
         if (this.playedSections.has(payload.id)) return;
         this.playedSections.add(payload.id);

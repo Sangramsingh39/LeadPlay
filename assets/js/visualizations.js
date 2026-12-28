@@ -108,12 +108,16 @@
     // Draw accurate landmasses
     if (geo && geo.features) {
       const drawRing = (ring) => {
+        let prevLon = null;
         ring.forEach((pt, idx) => {
           const [x, y] = project(pt[0], pt[1]);
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+          if (idx === 0 || (prevLon !== null && Math.abs(pt[0] - prevLon) > 180)) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+          prevLon = pt[0];
         });
-        ctx.closePath();
       };
       ctx.beginPath();
       geo.features.forEach((f) => {
@@ -427,10 +431,11 @@
     const H = canvas.height;
     ctx.clearRect(0, 0, W, H);
 
+    const isLight = document.body.classList.contains('lp-theme-light');
     const project = (lon, lat) => [((lon + 180) / 360) * W, ((90 - lat) / 180) * H];
 
-    // Subtle dark grid
-    ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+    // Subtle grid
+    ctx.strokeStyle = isLight ? 'rgba(15,15,15,0.055)' : 'rgba(255,255,255,0.035)';
     ctx.lineWidth = 1;
     for (let x = 0; x < W; x += W / 12) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y < H; y += H / 6) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
@@ -438,12 +443,16 @@
     if (geo && geo.features) {
       const targetIds = new Set(['840', '036', '702', '458', '360', '608', '764', '704']); // US, AU, SG, MY, ID, PH, TH, VN
       const drawRing = (ring) => {
+        let prevLon = null;
         ring.forEach((pt, idx) => {
           const [x, y] = project(pt[0], pt[1]);
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+          if (idx === 0 || (prevLon !== null && Math.abs(pt[0] - prevLon) > 180)) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+          prevLon = pt[0];
         });
-        ctx.closePath();
       };
       geo.features.forEach((f) => {
         const g = f.geometry;
@@ -452,11 +461,19 @@
         ctx.beginPath();
         if (g.type === 'Polygon') g.coordinates.forEach(drawRing);
         else if (g.type === 'MultiPolygon') g.coordinates.forEach((p) => p.forEach(drawRing));
-        ctx.fillStyle = isTarget ? 'rgba(255, 59, 71, 0.28)' : 'rgba(255, 255, 255, 0.065)';
-        ctx.fill();
-        ctx.strokeStyle = isTarget ? 'rgba(255, 77, 88, 0.78)' : 'rgba(255, 255, 255, 0.12)';
-        ctx.lineWidth = isTarget ? 1.1 : 0.55;
-        ctx.stroke();
+        if (isLight) {
+          ctx.fillStyle = isTarget ? 'rgba(255, 59, 71, 0.30)' : '#E5E7EB';
+          ctx.fill();
+          ctx.strokeStyle = isTarget ? '#E63946' : '#CBD5E1';
+          ctx.lineWidth = isTarget ? 1.25 : 0.65;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = isTarget ? 'rgba(255, 59, 71, 0.28)' : 'rgba(255, 255, 255, 0.065)';
+          ctx.fill();
+          ctx.strokeStyle = isTarget ? 'rgba(255, 77, 88, 0.78)' : 'rgba(255, 255, 255, 0.12)';
+          ctx.lineWidth = isTarget ? 1.1 : 0.55;
+          ctx.stroke();
+        }
       });
     }
 
@@ -475,9 +492,9 @@
       ctx.beginPath();
       ctx.moveTo(x1, y1);
       ctx.quadraticCurveTo(mx, my, x2, y2);
-      ctx.strokeStyle = 'rgba(255, 77, 88, 0.62)';
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = isLight ? 'rgba(230, 57, 70, 0.78)' : 'rgba(255, 77, 88, 0.62)';
+      ctx.lineWidth = 1.9;
+      ctx.setLineDash([6, 5]);
       ctx.stroke();
       ctx.setLineDash([]);
     };
@@ -493,22 +510,30 @@
       const [x, y] = project(r.lon, r.lat);
       const pulse = ((t + idx * 0.33) % 1);
       ctx.beginPath();
-      ctx.arc(x, y, 5 + pulse * 18, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 59, 71, ${(1 - pulse) * 0.65})`;
-      ctx.lineWidth = 1.5;
+      ctx.arc(x, y, 5 + pulse * 20, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(255, 59, 71, ${(1 - pulse) * 0.70})`;
+      ctx.lineWidth = 1.7;
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+      ctx.arc(x, y, 5, 0, Math.PI * 2);
       ctx.fillStyle = '#FF3B47';
       ctx.fill();
       ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.8;
       ctx.stroke();
 
-      ctx.font = '600 12px "Space Grotesk", sans-serif';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(r.label, x + 10, y + 4);
+      ctx.font = '700 12.5px "Space Grotesk", sans-serif';
+      if (isLight) {
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+        ctx.strokeText(r.label, x + 11, y + 4);
+        ctx.fillStyle = '#0F0F0F';
+        ctx.fillText(r.label, x + 11, y + 4);
+      } else {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(r.label, x + 10, y + 4);
+      }
     });
   }
 

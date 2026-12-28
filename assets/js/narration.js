@@ -43,7 +43,7 @@
       }
 
       if (playerEl) {
-        const showPlayer = !playerDismissed && (Boolean(state.currentText) || state.isPlaying || state.isPaused);
+        const showPlayer = !state.autoDismissed && !playerDismissed && (Boolean(state.currentText) || state.isPlaying || state.isPaused);
         playerEl.classList.toggle('is-visible', showPlayer);
         playerEl.classList.toggle('is-playing', state.isPlaying);
       }
@@ -123,13 +123,14 @@
         audio.toggleMute();
         if (promptEl) promptEl.classList.remove('is-visible');
         if (!wasEnabled && audio.enabled) {
+          playerDismissed = false;
           const active = document.querySelector('.lp-scene.is-active[data-narration], [data-page-intro][data-narration]');
           if (active) {
             audio.play({
               id: active.dataset.narrationId || 'intro',
               title: active.dataset.narrationTitle || 'Introduction',
               text: active.dataset.narration,
-              source: 'scene',
+              source: 'manual',
               force: true
             });
           }
@@ -151,9 +152,12 @@
     if (closeBtn) {
       closeBtn.addEventListener('click', () => {
         playerDismissed = true;
-        audio.cancelHover();
-        audio.cancelSectionTimer();
-        audio.stop(true);
+        if (typeof audio.dismiss === 'function') audio.dismiss();
+        else {
+          audio.cancelHover();
+          audio.cancelSectionTimer();
+          audio.stop(true);
+        }
         if (playerEl) {
           playerEl.classList.remove('is-visible', 'is-playing');
         }
