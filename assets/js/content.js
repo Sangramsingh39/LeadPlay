@@ -13,7 +13,8 @@ window.LEADPLAY_CONTENT = {
       id: 'scene-01',
       num: '01',
       label: 'Introduction',
-      headline: 'Meaningful Conversations. Measurable Opportunities.',
+      headline: 'Meaningful Leads. Meaningful Conversations. Measurable Opportunities.',
+      headlineLines: ['Meaningful Leads', 'Meaningful Conversations.', 'Measurable Opportunities.'],
       sub: 'Connecting the right businesses with the right decision-makers through research-driven B2B engagement.',
       ctaPrimary: { text: "Let's Start a Conversation", href: 'contact.html' },
       ctaSecondary: { text: 'Explore Our Approach', href: '#approach' },
@@ -26,7 +27,7 @@ window.LEADPLAY_CONTENT = {
       headline: "We Don't Just Generate Leads. We Create Opportunities.",
       sub: 'Moving from disconnected outreach activity to researched, purposeful business engagement.',
       ctaPrimary: { text: 'Explore B2B Solutions', href: 'solutions.html' },
-      image: 'assets/images/hero/hero-philosophy.jpg',
+      image: 'assets/images/photos/philosophy.jpg',
       sequence: ['Scattered Signals', 'Research Filter', 'Verified Relevance', 'Genuine Opportunity'],
       narration: 'We do not believe in disconnected outreach. Meaningful conversations with the right stakeholders create far more value than chasing volume. Every interaction starts with research and genuine relevance.'
     },
@@ -37,7 +38,7 @@ window.LEADPLAY_CONTENT = {
       headline: 'Create Awareness. Generate Interest.',
       sub: 'Targeted campaigns and relevant content that introduce your solution to researched audiences.',
       ctaPrimary: { text: 'View Demand Generation', href: 'solutions.html#demand-generation' },
-      image: 'assets/images/hero/hero-demand-gen.jpg',
+      image: 'assets/images/photos/demand-gen.jpg',
       sequence: ['Business Solution', 'Targeted Content', 'Researched Audience', 'Growing Interest'],
       narration: 'Our demand generation approach places your solution in front of relevant technology buyers using targeted campaigns and thoughtful content, turning awareness into genuine commercial interest.'
     },
@@ -48,7 +49,7 @@ window.LEADPLAY_CONTENT = {
       headline: 'Connect With the Right People.',
       sub: 'Identifying relevant organisations and decision-makers to build qualified business enquiries.',
       ctaPrimary: { text: 'View Lead Generation', href: 'solutions.html#lead-generation' },
-      image: 'assets/images/hero/hero-lead-gen.jpg',
+      image: 'assets/images/photos/lead-gen.jpg',
       sequence: ['Market Mapping', 'Decision-Makers', 'Informed Outreach', 'Qualified Enquiry'],
       narration: 'We identify relevant businesses and decision-makers within your target markets, engaging them professionally to generate genuine enquiries and structured opportunities for your sales team.'
     },
@@ -59,7 +60,7 @@ window.LEADPLAY_CONTENT = {
       headline: 'Intelligence Before Engagement.',
       sub: 'Understanding organisational structures, stakeholders, and business context before reaching out.',
       ctaPrimary: { text: 'View Intelligence', href: 'solutions.html#account-intelligence' },
-      image: 'assets/images/hero/hero-market-intel.jpg',
+      image: 'assets/images/photos/market-intel.jpg',
       sequence: ['Account Profiling', 'Org Mapping', 'Stakeholder Signals', 'Context Ready'],
       narration: 'Effective outreach begins with preparation. We research target accounts, organisational structures, key stakeholders and potential business requirements before initiating a single conversation.'
     },
@@ -70,7 +71,7 @@ window.LEADPLAY_CONTENT = {
       headline: 'Your Extended Business Development Team.',
       sub: 'Personalised, informed outreach working seamlessly alongside your internal commercial team.',
       ctaPrimary: { text: 'View Outreach', href: 'solutions.html#business-development' },
-      image: 'assets/images/hero/hero-bd-outreach.jpg',
+      image: 'assets/images/photos/bd-outreach.jpg',
       sequence: ['Your Expertise', 'Research Alignment', 'Personalised Outreach', 'Shared Momentum'],
       narration: 'LEADPLAY operates as an extension of your business development function. We align closely with your offerings and represent your value thoughtfully during every prospect conversation.'
     },
@@ -81,7 +82,7 @@ window.LEADPLAY_CONTENT = {
       headline: 'Understand the Opportunity.',
       sub: 'Evaluating context thoughtfully using Budget, Authority, Need, and Timeline considerations.',
       ctaPrimary: { text: 'View Qualification', href: 'solutions.html#lead-qualification' },
-      image: 'assets/images/hero/hero-qualification.jpg',
+      image: 'assets/images/photos/qualification.jpg',
       bant: true,
       sequence: ['Budget', 'Authority', 'Need', 'Timeline'],
       narration: 'We explore business requirements, challenges, decision-making context, timelines and budget considerations. BANT serves as a structured reference framework, tailored naturally to each conversation rather than applied rigidly.'
@@ -93,7 +94,7 @@ window.LEADPLAY_CONTENT = {
       headline: 'Turn Meaningful Conversations Into Meetings.',
       sub: 'Facilitating focused meetings between your team and prospects where there is a genuine reason to connect.',
       ctaPrimary: { text: 'View Appointment Setting', href: 'solutions.html#appointment-setting' },
-      image: 'assets/images/hero/hero-appointment.jpg',
+      image: 'assets/images/photos/appointment.jpg',
       sequence: ['Prospect Identified', 'Conversation Started', 'Need Understood', 'Calendar Scheduled', 'Meeting Confirmed'],
       narration: 'We facilitate relevant business conversations between your team and prospective customers. Our focus is on understanding business requirements and creating meetings where there is a genuine reason to connect.'
     },
@@ -108,13 +109,13 @@ window.LEADPLAY_CONTENT = {
         {
           id: 'webinar',
           label: 'Webinar Programme',
-          image: 'assets/images/hero/hero-webinar.jpg',
+          image: 'assets/images/photos/webinar.jpg',
           sequence: ['Audience Research', 'Targeted Invites', 'Registrations', 'Event Reminders']
         },
         {
           id: 'survey',
           label: 'B2B Survey & Research',
-          image: 'assets/images/hero/hero-survey.jpg',
+          image: 'assets/images/photos/survey.jpg',
           sequence: ['Profile Selection', 'Survey Outreach', 'Structured Feedback', 'Consolidated Insights']
         }
       ],
@@ -144,7 +145,7 @@ window.LEADPLAY_CONTENT = {
       short: 'Create awareness and genuine buyer interest through targeted campaigns and relevant content.',
       full: 'Our Demand Generation programmes focus on introducing your technology solutions to researched target audiences. Through structured outreach, relevant positioning, and thoughtfully timed content, we build awareness and stimulate commercial interest among organisations likely to benefit from what you offer.',
       points: ['Targeted Audience Campaigns', 'Relevant Content Distribution', 'Researched Account Engagement', 'Sustained Interest Building'],
-      image: 'assets/images/hero/hero-demand-gen.jpg',
+      image: 'assets/images/photos/demand-gen.jpg',
       narration: 'Demand Generation focuses on creating awareness and stimulating genuine buyer interest through targeted campaigns, relevant content and researched audience engagement.'
     },
     {
@@ -152,9 +153,9 @@ window.LEADPLAY_CONTENT = {
       num: '02',
       title: 'B2B Lead Generation',
       short: 'Identify and engage relevant businesses and decision-makers to uncover genuine enquiries.',
-      full: 'We combine account research with disciplined professional outreach to identify organisations matching your focus profile and connect with relevant decision-makers. The goal is never disconnected contact lists — it is producing genuine business enquiries and structured opportunities for your commercial team.',
+      full: 'We combine account research with disciplined professional outreach to identify organisations matching your focus profile and connect with relevant decision-makers. The goal is never disconnected contact lists. It is producing genuine business enquiries and structured opportunities for your commercial team.',
       points: ['Target Market Identification', 'Decision-Maker Mapping', 'Professional Multi-Touch Outreach', 'Qualified Enquiry Creation'],
-      image: 'assets/images/hero/hero-lead-gen.jpg',
+      image: 'assets/images/photos/lead-gen.jpg',
       narration: 'B2B Lead Generation identifies and engages relevant organisations and decision-makers, turning thoughtful research into genuine enquiries and qualified opportunities.'
     },
     {
@@ -162,9 +163,9 @@ window.LEADPLAY_CONTENT = {
       num: '03',
       title: 'Account & Market Intelligence',
       short: 'Research target accounts, org structures, and stakeholder priorities before engagement.',
-      full: 'Before any outreach begins, we build clarity on target organisations — mapping relevant departments, leadership stakeholders, publicly available priorities, and potential business context. Better preparation enables sharper, more respectful conversations.',
+      full: 'Before any outreach begins, we build clarity on target organisations, mapping relevant departments, leadership stakeholders, publicly available priorities, and potential business context. Better preparation enables sharper, more respectful conversations.',
       points: ['Target Account Profiling', 'Organisational Hierarchy Mapping', 'Stakeholder Role Research', 'Business Requirement Context'],
-      image: 'assets/images/hero/hero-market-intel.jpg',
+      image: 'assets/images/photos/market-intel.jpg',
       narration: 'Account and Market Intelligence equips every campaign with deeper research into target organisations, stakeholder structures and potential business needs prior to engagement.'
     },
     {
@@ -174,7 +175,7 @@ window.LEADPLAY_CONTENT = {
       short: 'Outsourced business development operating seamlessly as an extension of your team.',
       full: 'We integrate with your internal commercial goals and learn how you speak about your products and value. Through personalised, informed engagement, LEADPLAY extends your business development capacity so your specialists can stay focused on consultative sales and delivery.',
       points: ['Extended Team Alignment', 'Personalised Messaging', 'Informed Prospect Dialogue', 'Consistent Follow-Up Discipline'],
-      image: 'assets/images/hero/hero-bd-outreach.jpg',
+      image: 'assets/images/photos/bd-outreach.jpg',
       narration: 'Our Business Development and Outreach service acts as an extension of your internal team, delivering personalised, informed communication on your behalf.'
     },
     {
@@ -182,25 +183,25 @@ window.LEADPLAY_CONTENT = {
       num: '05',
       title: 'Lead Qualification',
       short: 'Structured conversations exploring requirements, challenges, timelines, and fit.',
-      full: 'Qualification is about understanding whether a genuine reason exists to advance a conversation. Using BANT (Budget, Authority, Need, Timeline) as an illustrative structured framework, we assess challenges, stakeholder roles, timing, and context flexibly — recognising that every prospect situation is unique.',
+      full: 'Qualification is about understanding whether a genuine reason exists to advance a conversation. BANT (Budget, Authority, Need, Timeline) is a structured qualification framework, and every qualified prospect must satisfy the agreed qualification criteria.',
       points: ['Business Requirement Discovery', 'Current Challenge Context', 'Stakeholder & Process Clarity', 'Timeline & Budget Considerations'],
-      image: 'assets/images/hero/hero-qualification.jpg',
+      image: 'assets/images/photos/qualification.jpg',
       bantDetails: {
         B: { title: 'Budget', text: 'Understanding commercial priority and whether investment considerations align with the prospective initiative.' },
         A: { title: 'Authority', text: 'Mapping the relevant stakeholders, evaluators, and decision-makers involved in moving a conversation forward.' },
         N: { title: 'Need', text: 'Exploring real operational challenges, objectives, and where your solution could meaningfully help.' },
         T: { title: 'Timeline', text: 'Clarifying expected evaluation horizons, upcoming initiatives, and appropriate next steps for engagement.' }
       },
-      narration: 'Lead Qualification helps clarify real business context by exploring challenges, requirements, decision-making processes, timelines and budget considerations using BANT as an illustrative guide.'
+      narration: 'Lead Qualification helps clarify real business context by exploring challenges, requirements, decision-making processes, timelines and budget considerations. BANT is a structured qualification framework, and every qualified prospect must satisfy the agreed qualification criteria.'
     },
     {
       id: 'appointment-setting',
       num: '06',
       title: 'Appointment Setting',
       short: 'Turn meaningful conversations into scheduled meetings with genuine commercial context.',
-      full: 'Appointment Setting is the culmination of research, outreach, and thoughtful qualification. We facilitate focused meetings between your team and prospective customers where both sides have a clear reason to connect — preparing concise context so your team steps into productive conversations.',
+      full: 'Appointment Setting is the culmination of research, outreach, and thoughtful qualification. We facilitate focused meetings between your team and prospective customers where both sides have a clear reason to connect, preparing concise context so your team steps into productive conversations.',
       points: ['Contextual Conversation Handoff', 'Calendar Coordination', 'Pre-Meeting Confirmation', 'Genuine Reason to Connect'],
-      image: 'assets/images/hero/hero-appointment.jpg',
+      image: 'assets/images/photos/appointment.jpg',
       prominent: true,
       narration: 'We facilitate relevant business conversations between your team and prospective customers. Our focus is on understanding business requirements and creating meetings where there is a genuine reason to connect.'
     },
@@ -209,10 +210,10 @@ window.LEADPLAY_CONTENT = {
       num: '07',
       title: 'Webinar Attendee Generation Programme',
       short: 'Research, invite, confirm, and nurture relevant executive audiences for virtual events.',
-      full: 'Strong webinars depend on having the right audience in the room. Our programme supports audience profile research, targeted invitations, registration generation, structured pre-event follow-ups, and clean attendee database management — without sacrificing relevance for volume.',
-      points: ['Audience Research & Profiling', 'Targeted Invitation Outreach', 'Registration Generation', 'Pre-Event Follow-Ups & Reminders'],
-      image: 'assets/images/hero/hero-webinar.jpg',
-      narration: 'Our Webinar Attendee Generation Programme covers audience research, targeted invitations, registration generation, pre-event follow-ups and structured attendee database management.'
+      full: 'Strong webinars depend on having the right audience in the room. Our programme supports audience profile research, targeted invitations, registration generation, structured pre-event follow-ups, and clean attendee database management without sacrificing relevance for volume.',
+      points: ['Audience Research & Profiling', 'Targeted Invitation Outreach', 'Registration Generation', 'Structured Pre-Event Follow-Ups & Reminders'],
+      image: 'assets/images/photos/webinar.jpg',
+      narration: 'Our Webinar Attendee Generation Programme covers audience research, targeted invitations, registration generation, structured pre-event follow-ups and attendee database management.'
     },
     {
       id: 'survey-research',
@@ -221,7 +222,7 @@ window.LEADPLAY_CONTENT = {
       short: 'Gather structured feedback on markets, product perceptions, and buying behaviour.',
       full: 'We help organisations hear directly from relevant B2B professionals. By identifying suitable respondent profiles, executing targeted survey outreach, and collecting structured feedback, we consolidate clear insights covering market understanding, product perceptions, customer needs, and buying behaviour.',
       points: ['Respondent Profile Identification', 'Targeted Survey Outreach', 'Product & Market Perceptions', 'Consolidated Response Reporting'],
-      image: 'assets/images/hero/hero-survey.jpg',
+      image: 'assets/images/photos/survey.jpg',
       narration: 'B2B Survey and Market Research Campaigns identify relevant respondents, gather structured feedback and deliver consolidated reporting on market understanding, perceptions and buying behaviour.'
     }
   ],
@@ -235,15 +236,15 @@ window.LEADPLAY_CONTENT = {
       title: 'Understanding Your Business',
       short: 'Aligning with your solutions, positioning, and commercial objectives first.',
       full: 'Every engagement begins by listening. We take time to understand what your business builds, the challenges your solutions solve, how you prefer to communicate, and what a meaningful opportunity looks like for your team.',
-      image: 'assets/images/hero/hero-philosophy.jpg',
+      image: 'assets/images/photos/philosophy.jpg',
       narration: 'Stage one: Understanding your business. We begin by learning your solutions, positioning and commercial objectives before any market outreach begins.'
     },
     {
       num: '02',
       title: 'Identifying the Right Audience',
       short: 'Mapping relevant organisations, industries, and decision-makers through research.',
-      full: 'Using structured market and account research, we pinpoint the organisations and stakeholder roles most relevant to your offering — building a focused, purposeful audience rather than an indiscriminate contact list.',
-      image: 'assets/images/hero/hero-market-intel.jpg',
+      full: 'Using structured market and account research, we pinpoint the organisations and stakeholder roles most relevant to your offering, building a focused, purposeful audience rather than an indiscriminate contact list.',
+      image: 'assets/images/photos/market-intel.jpg',
       narration: 'Stage two: Identifying the right audience. We research target organisations, structures and relevant decision-makers so every effort stays focused.'
     },
     {
@@ -251,31 +252,31 @@ window.LEADPLAY_CONTENT = {
       title: 'Creating Awareness and Interest',
       short: 'Sharing relevant messaging that resonates with real buyer priorities.',
       full: 'With clear audience intelligence in place, we initiate thoughtful outreach and targeted content designed to spark genuine awareness and curiosity around the problems your solution helps address.',
-      image: 'assets/images/hero/hero-demand-gen.jpg',
+      image: 'assets/images/photos/demand-gen.jpg',
       narration: 'Stage three: Creating awareness and interest. Thoughtful outreach and relevant content connect your message with real business priorities.'
     },
     {
       num: '04',
       title: 'Meaningful Prospect Conversations',
       short: 'Engaging decision-makers respectfully with informed, personalised dialogue.',
-      full: 'Rather than reading generic scripts, we foster natural, two-way business conversations rooted in account preparation and professional courtesy — representing your brand with credibility.',
-      image: 'assets/images/hero/hero-bd-outreach.jpg',
+      full: 'Rather than reading generic scripts, we foster natural, two-way business conversations rooted in account preparation and professional courtesy, representing your brand with credibility.',
+      image: 'assets/images/photos/bd-outreach.jpg',
       narration: 'Stage four: Meaningful prospect conversations. We engage decision-makers respectfully with informed, personalised business dialogue.'
     },
     {
       num: '05',
       title: 'Understanding Business Requirements',
       short: 'Exploring context, challenges, stakeholders, and timing thoughtfully.',
-      full: 'During dialogue, we explore what matters to the prospective organisation — existing challenges, evaluation context, key stakeholders, and relevant timelines — so both sides understand whether a deeper discussion makes sense.',
-      image: 'assets/images/hero/hero-qualification.jpg',
+      full: 'During dialogue, we explore what matters to the prospective organisation, including existing challenges, evaluation context, key stakeholders, and relevant timelines, so both sides understand whether a deeper discussion makes sense.',
+      image: 'assets/images/photos/qualification.jpg',
       narration: 'Stage five: Understanding business requirements. We clarify context, challenges, stakeholders and timing to assess genuine fit.'
     },
     {
       num: '06',
       title: 'Facilitating the Next Step',
       short: 'Coordinating relevant meetings and sharing clear visibility into outcomes.',
-      full: 'When mutual relevance is clear, we coordinate the next step — scheduling a well-briefed business meeting or delivering structured feedback and transparent activity updates so your team stays completely informed.',
-      image: 'assets/images/hero/hero-appointment.jpg',
+      full: 'When mutual relevance is clear, we coordinate the next step, scheduling a well-briefed business meeting or delivering structured feedback and transparent activity updates so your team stays completely informed.',
+      image: 'assets/images/photos/appointment.jpg',
       narration: 'Stage six: Facilitating the next step. We schedule well-briefed meetings and maintain complete visibility into every campaign activity and outcome.'
     }
   ],
@@ -297,7 +298,7 @@ window.LEADPLAY_CONTENT = {
     {
       title: 'IT Services & Consulting',
       desc: 'Supporting advisory and implementation firms with research-led enterprise engagement.',
-      image: 'assets/images/industries/it-consulting.jpg'
+      image: 'assets/images/photos/bd-outreach.jpg'
     },
     {
       title: 'Enterprise Technology',
@@ -322,7 +323,7 @@ window.LEADPLAY_CONTENT = {
     {
       title: 'Emerging Technology Startups',
       desc: 'Helping growing startups validate markets and open early enterprise dialogues.',
-      image: 'assets/images/industries/startups.jpg'
+      image: 'assets/images/photos/demand-gen.jpg'
     },
     {
       title: 'Technology Products & Solutions',
@@ -358,32 +359,37 @@ window.LEADPLAY_CONTENT = {
   ],
 
   /* ------------------------------------------------------------------------
-     Legal Draft Content (Clearly Marked as Draft Pending Client Approval)
+     Legal Content (Customer-facing Policies)
+     Full 15-section Privacy Policy document to be pasted verbatim when supplied.
      ------------------------------------------------------------------------ */
   legalDrafts: {
     privacy: {
-      title: 'Privacy Policy (Draft Template)',
-      body: `<p><span class="lp-tag-pending">Draft — Pending Legal Review</span></p>
-        <h4>Overview</h4>
-        <p>This draft privacy notice outlines how LEADPLAY intends to handle enquiry details submitted through this website. Final legal wording, jurisdiction details, and data-controller identity must be supplied and approved by the client prior to production launch.</p>
-        <h4>Information Collected</h4>
-        <p>When using the enquiry form, visitors voluntarily provide their First Name, Last Name, Company Name, Official Email Address, and Message. Marketing update preferences remain strictly optional and separate from enquiry consent.</p>
-        <h4>Cookies & Audio Preferences</h4>
-        <p>No unnecessary tracking cookies are activated without consent. Local browser storage is used solely to remember your optional voice narration preference (enabled or muted).</p>`
+      title: 'Privacy Policy',
+      body: `<p>LEADPLAY is committed to handling business and enquiry information responsibly and transparently.</p>
+        <h4>Publication Notice</h4>
+        <p>The full official LEADPLAY Privacy Policy is being finalised with approved contact details, registered office information, and effective date.</p>
+        <div id="lpPrivacyContactBlock" style="display:none;">
+          <h4>Contact Details</h4>
+          <p id="lpPrivacyMetaEmail" style="display:none;">Email: <span data-lp-email></span></p>
+          <p id="lpPrivacyMetaWebsite" style="display:none;">Website: <span data-lp-website></span></p>
+        </div>
+        <p><strong>Meaningful Leads. Meaningful Conversations. Measurable Opportunities.</strong></p>`
     },
     cookies: {
-      title: 'Cookie Policy (Draft Template)',
-      body: `<p><span class="lp-tag-pending">Draft — Pending Legal Review</span></p>
-        <h4>Essential Browser Storage</h4>
-        <p>This site uses minimal local storage to remember optional UI preferences such as your voice narration setting. Unnecessary analytics or advertising cookies remain disabled by default until appropriate consent infrastructure is approved and connected.</p>`
-    },
-    terms: {
-      title: 'Terms & Conditions (Draft Template)',
-      body: `<p><span class="lp-tag-pending">Draft — Pending Legal Review</span></p>
-        <h4>Website Information</h4>
-        <p>All illustrative trackers, workflow diagrams, and concept showcases presented on this website are for demonstration purposes only and do not represent guaranteed campaign outcomes, client results, or binding service agreements.</p>
-        <h4>Pending Client Definitions</h4>
-        <p>Engagement models, commercial terms, and service deliverables will be governed solely by formally executed agreements.</p>`
+      title: 'Cookie Policy',
+      body: `<p>Our website may use cookies and similar technologies to improve website functionality, understand visitor behaviour, analyse website traffic and enhance user experience.</p>
+        <p>We may use third party services for website hosting, analytics, communication, security and business operations.</p>
+        <p>These third party service providers may have their own privacy policies and data handling practices.</p>
+        <p>Visitors are encouraged to review the applicable privacy policies of third party websites and services they access.</p>
+        <hr class="lp-policy-divider">
+        <h4>Additional Information About This Website</h4>
+        <p>The details below describe the technical behaviour currently active on this website:</p>
+        <ul>
+          <li><strong>Cookies and tracking:</strong> This website does not currently set advertising cookies, remarketing tags, or third-party analytics tracking scripts.</li>
+          <li><strong>Browser preference storage:</strong> If you choose whether to enable or mute optional voice narration, your browser stores that preference locally so it is remembered on future visits. This storage supports site functionality only and is not used to track visitors across other websites.</li>
+          <li><strong>External font services:</strong> Typography files are requested from Google Fonts to render text consistently across modern browsers and devices.</li>
+          <li><strong>Managing your preferences:</strong> You can clear saved site preferences or restrict cookies and browser storage at any time through your browser settings. If optional analytics or non-essential cookies are introduced in the future, this policy will be updated and appropriate consent controls will be provided before activation.</li>
+        </ul>`
     }
   }
 };

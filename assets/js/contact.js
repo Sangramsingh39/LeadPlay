@@ -95,17 +95,16 @@
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span class="lp-spinner" aria-hidden="true"></span><span>Submitting...</span>';
 
-      // Honest Demo Mode if no backend endpoint is configured
+      // Honest unavailability state if no backend delivery service is connected
       if (!cfg.formEndpoint) {
         setTimeout(() => {
           submitBtn.disabled = false;
           submitBtn.innerHTML = origHTML;
           showAlert(
             'demo',
-            '<strong>Demo Submission Mode:</strong> Form validation succeeded, but no backend email endpoint is currently connected in <code>assets/js/config.js</code>. This enquiry has <strong>not</strong> been emailed or transmitted.'
+            'Enquiry submission is temporarily unavailable online while our direct email service is being connected. Your message has not been sent.'
           );
-          if (window.console) console.info('LEADPLAY Demo Enquiry Payload:', payload);
-        }, 650);
+        }, 450);
         return;
       }
 

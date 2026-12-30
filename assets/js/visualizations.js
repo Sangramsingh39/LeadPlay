@@ -421,141 +421,484 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. ACCURATE WORLD MAP (Industries Section — Target Markets US, AU, SEA)
-        Uses real TopoJSON country boundaries — no fake polygons!
+     2. GLOBAL MARKET REACH — Interactive Regional World Map
+        Uses real TopoJSON country boundaries (assets/vendor/countries-110m.json).
+        Strictly NO red/pink map accents.
+        Primary: APAC (Green), Europe (Golden Yellow), MENA (Teal)
+        Secondary: United States (Blue), Other Global Markets (Light Grey)
      ------------------------------------------------------------------------ */
-  function drawAccurateWorldMapCanvas(canvas, geo, opts = {}) {
+  const MAP_REGIONS = {
+    apac: {
+      key: 'apac',
+      label: 'APAC',
+      tier: 'Primary Market',
+      fill: '#48A868',
+      hover: '#348950',
+      stroke: '#2F7B49',
+      marker: '#2F7B49',
+      summary: 'India, Australia, New Zealand, Singapore, Southeast Asia & East Asia',
+      lon: 103.5,
+      lat: 16.0,
+      labelDx: 8,
+      labelDy: 4,
+      order: 0
+    },
+    europe: {
+      key: 'europe',
+      label: 'Europe',
+      tier: 'Primary Market',
+      fill: '#E8BD42',
+      hover: '#CF9F1F',
+      stroke: '#B38818',
+      marker: '#9F7610',
+      summary: 'Western, Northern, Southern & Central Europe including UK, Germany, France, Nordics',
+      lon: 14.0,
+      lat: 51.0,
+      labelDx: 8,
+      labelDy: 4,
+      order: 1
+    },
+    mena: {
+      key: 'mena',
+      label: 'MENA',
+      tier: 'Primary Market',
+      fill: '#32A6A0',
+      hover: '#238782',
+      stroke: '#1D736E',
+      marker: '#1A6662',
+      summary: 'UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain, Egypt & North Africa',
+      lon: 36.0,
+      lat: 26.0,
+      labelDx: 8,
+      labelDy: 4,
+      order: 2
+    },
+    us: {
+      key: 'us',
+      label: 'United States',
+      tier: 'Secondary Market',
+      fill: '#6495D9',
+      hover: '#4776BC',
+      stroke: '#3B65A3',
+      marker: '#2E5590',
+      summary: 'Additional outreach across United States enterprise technology markets',
+      lon: -98.5,
+      lat: 39.8,
+      labelDx: 0,
+      labelDy: -13,
+      order: 3
+    },
+    other: {
+      key: 'other',
+      label: 'Other Global Markets',
+      tier: 'Secondary Market',
+      fill: '#D8DCE2',
+      hover: '#C3C9D2',
+      stroke: '#AEB6C2',
+      marker: '#7B8494',
+      summary: 'Canada, Latin America, Sub-Saharan Africa & other international regions',
+      lon: -60.0,
+      lat: -14.0,
+      labelDx: 0,
+      labelDy: 0,
+      order: 4
+    }
+  };
+
+  // Mutually exclusive ISO-3166 numeric country classification (zero duplicates)
+  // Ambiguous boundary assumptions documented for client confirmation:
+  // - Russia (643) & Central Asia (398, 417, 762, 795, 860) -> Other Global Markets
+  // - Turkey (792) -> MENA; Cyprus (196) -> Europe
+  // - Singapore (702) & Bahrain (048) are omitted as separate polygons in 110m low-res TopoJSON
+  const REGION_IDS = {
+    apac: new Set([
+      '356', '036', '554', '156', '158', '392', '410', '408', '496',
+      '360', '458', '608', '704', '764', '104', '116', '418', '096', '626',
+      '050', '144', '524', '064', '586', '004', '598', '242', '090', '540', '548'
+    ]),
+    europe: new Set([
+      '008', '040', '112', '056', '070', '100', '191', '196', '203', '208',
+      '233', '246', '250', '276', '300', '348', '352', '372', '380', '428',
+      '440', '442', '807', '498', '499', '528', '578', '616', '620', '642',
+      '688', '703', '705', '724', '752', '756', '804', '826'
+    ]),
+    mena: new Set([
+      '784', '682', '634', '512', '414', '887', '368', '364', '400', '422',
+      '760', '376', '275', '792', '818', '434', '788', '012', '504', '732'
+    ]),
+    us: new Set(['840'])
+  };
+
+  function getFeatureRegion(feature) {
+    const idStr = feature.id !== undefined && feature.id !== null ? String(feature.id).padStart(3, '0') : '';
+    const name = (feature.properties && feature.properties.name) || '';
+    if (REGION_IDS.us.has(idStr)) return 'us';
+    if (REGION_IDS.apac.has(idStr)) return 'apac';
+    if (REGION_IDS.europe.has(idStr) || name === 'Kosovo') return 'europe';
+    if (REGION_IDS.mena.has(idStr)) return 'mena';
+    return 'other';
+  }
+
+  function hexToRgba(hex, alpha) {
+    const h = hex.replace('#', '');
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    return `rgba(${r},${g},${b},${alpha})`;
+  }
+
+  function drawAccurateWorldMapCanvas(canvas, geo, state = {}) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const W = canvas.width;
     const H = canvas.height;
     ctx.clearRect(0, 0, W, H);
 
-    const isLight = document.body.classList.contains('lp-theme-light');
-    const project = (lon, lat) => [((lon + 180) / 360) * W, ((90 - lat) / 180) * H];
+    // Pure clean white map backdrop
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
 
-    // Subtle grid
-    ctx.strokeStyle = isLight ? 'rgba(15,15,15,0.055)' : 'rgba(255,255,255,0.035)';
+    // Subtle equirectangular coordinate projection with gentle vertical framing (omit Antarctica void)
+    const project = (lon, lat) => [((lon + 180) / 360) * W, ((84 - lat) / 146) * H];
+
+    // Whisper-soft neutral graticule grid
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.045)';
     ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += W / 12) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y < H; y += H / 6) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    for (let lon = -150; lon <= 150; lon += 30) {
+      const [x] = project(lon, 0);
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let lat = -40; lat <= 60; lat += 20) {
+      const [, y] = project(0, lat);
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    const activeRegion = state.activeRegion || null; // hover or legend lock
+    const revealProg = typeof state.reveal === 'number' ? state.reveal : 1; // 0..1 sequential entrance
+    const t = (state.time || 0) % 1;
+
+    const drawRing = (ring) => {
+      let prevLon = null;
+      ring.forEach((pt, idx) => {
+        const [x, y] = project(pt[0], pt[1]);
+        if (idx === 0 || (prevLon !== null && Math.abs(pt[0] - prevLon) > 180)) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+        prevLon = pt[0];
+      });
+    };
+
+    const drawFeaturePath = (f) => {
+      const g = f.geometry;
+      if (!g) return;
+      ctx.beginPath();
+      if (g.type === 'Polygon') g.coordinates.forEach(drawRing);
+      else if (g.type === 'MultiPolygon') g.coordinates.forEach((p) => p.forEach(drawRing));
+    };
 
     if (geo && geo.features) {
-      const targetIds = new Set(['840', '036', '702', '458', '360', '608', '764', '704']); // US, AU, SG, MY, ID, PH, TH, VN
-      const drawRing = (ring) => {
-        let prevLon = null;
-        ring.forEach((pt, idx) => {
-          const [x, y] = project(pt[0], pt[1]);
-          if (idx === 0 || (prevLon !== null && Math.abs(pt[0] - prevLon) > 180)) {
-            ctx.moveTo(x, y);
-          } else {
-            ctx.lineTo(x, y);
-          }
-          prevLon = pt[0];
-        });
-      };
+      // Base pass: neutral countries
       geo.features.forEach((f) => {
-        const g = f.geometry;
-        if (!g) return;
-        const isTarget = targetIds.has(String(f.id).padStart(3, '0'));
-        ctx.beginPath();
-        if (g.type === 'Polygon') g.coordinates.forEach(drawRing);
-        else if (g.type === 'MultiPolygon') g.coordinates.forEach((p) => p.forEach(drawRing));
-        if (isLight) {
-          ctx.fillStyle = isTarget ? 'rgba(255, 59, 71, 0.30)' : '#E5E7EB';
+        const idStr = f.id !== undefined ? String(f.id).padStart(3, '0') : '';
+        if (idStr === '010' || idStr === '260') return; // skip Antarctica for clean enterprise framing
+        const rKey = getFeatureRegion(f);
+        const reg = MAP_REGIONS[rKey];
+        const isHoveredFeature = state.hoveredFeature && state.hoveredFeature === f;
+        const isFocus = !activeRegion || activeRegion === rKey;
+
+        // Sequential fill progress for each region category
+        const localStart = reg.order * 0.14;
+        const localAlpha = Math.max(0, Math.min(1, (revealProg - localStart) / 0.30));
+
+        // Base neutral grey underneath during sequential reveal
+        drawFeaturePath(f);
+        if (rKey === 'other') {
+          ctx.fillStyle = activeRegion && activeRegion !== 'other' ? '#E9ECEF' : (isHoveredFeature ? reg.hover : reg.fill);
           ctx.fill();
-          ctx.strokeStyle = isTarget ? '#E63946' : '#CBD5E1';
-          ctx.lineWidth = isTarget ? 1.25 : 0.65;
+          ctx.strokeStyle = activeRegion === 'other' ? reg.stroke : '#C6CCD6';
+          ctx.lineWidth = activeRegion === 'other' ? 1.05 : 0.65;
           ctx.stroke();
         } else {
-          ctx.fillStyle = isTarget ? 'rgba(255, 59, 71, 0.28)' : 'rgba(255, 255, 255, 0.065)';
+          // Neutral silhouette fading smoothly into region color
+          const fillHex = (isHoveredFeature || activeRegion === rKey) ? reg.hover : reg.fill;
+          const opacity = isFocus ? (0.18 + localAlpha * (activeRegion === rKey ? 0.80 : 0.72)) : 0.24;
+          ctx.fillStyle = hexToRgba(fillHex, opacity);
           ctx.fill();
-          ctx.strokeStyle = isTarget ? 'rgba(255, 77, 88, 0.78)' : 'rgba(255, 255, 255, 0.12)';
-          ctx.lineWidth = isTarget ? 1.1 : 0.55;
+          ctx.strokeStyle = isFocus ? hexToRgba(reg.stroke, 0.35 + localAlpha * 0.60) : 'rgba(174,182,194,0.65)';
+          ctx.lineWidth = (isHoveredFeature || activeRegion === rKey) ? 1.25 : 0.75;
           ctx.stroke();
         }
       });
     }
 
-    const regions = [
-      { label: 'United States', lon: -98.5, lat: 39.8 },
-      { label: 'Southeast Asia', lon: 108.0, lat: 10.5 },
-      { label: 'Australia', lon: 134.5, lat: -25.2 }
-    ];
-
-    // Connection arcs
-    const drawArc = (a, b) => {
+    // Subtle regional connection arcs using region colors (NO red!)
+    const drawSubtleArc = (aKey, bKey, color) => {
+      const a = MAP_REGIONS[aKey];
+      const b = MAP_REGIONS[bKey];
       const [x1, y1] = project(a.lon, a.lat);
       const [x2, y2] = project(b.lon, b.lat);
       const mx = (x1 + x2) / 2;
       const my = Math.min(y1, y2) - Math.abs(x2 - x1) * 0.16;
+      const alpha = (!activeRegion || activeRegion === aKey || activeRegion === bKey) ? 0.34 : 0.10;
       ctx.beginPath();
       ctx.moveTo(x1, y1);
       ctx.quadraticCurveTo(mx, my, x2, y2);
-      ctx.strokeStyle = isLight ? 'rgba(230, 57, 70, 0.78)' : 'rgba(255, 77, 88, 0.62)';
-      ctx.lineWidth = 1.9;
-      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = hexToRgba(color, alpha * Math.max(0, Math.min(1, (revealProg - 0.5) / 0.4)));
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 6]);
       ctx.stroke();
       ctx.setLineDash([]);
     };
 
-    if (opts.focusArcs !== false) {
-      drawArc(regions[0], regions[1]);
-      drawArc(regions[1], regions[2]);
+    if (revealProg > 0.55) {
+      drawSubtleArc('europe', 'mena', '#32A6A0');
+      drawSubtleArc('mena', 'apac', '#48A868');
     }
 
-    // Pulsing target markers
-    const t = (opts.time || 0) % 1;
-    regions.forEach((r, idx) => {
+    // Subtle pulsing markers & crisp regional labels
+    ['apac', 'europe', 'mena', 'us'].forEach((key, idx) => {
+      const r = MAP_REGIONS[key];
       const [x, y] = project(r.lon, r.lat);
-      const pulse = ((t + idx * 0.33) % 1);
-      ctx.beginPath();
-      ctx.arc(x, y, 5 + pulse * 20, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 59, 71, ${(1 - pulse) * 0.70})`;
-      ctx.lineWidth = 1.7;
-      ctx.stroke();
+      const isFocus = !activeRegion || activeRegion === key;
+      const localAlpha = Math.max(0, Math.min(1, (revealProg - r.order * 0.14) / 0.30));
+      if (localAlpha <= 0.05) return;
+
+      const pulse = (t + idx * 0.25) % 1;
+      if (isFocus) {
+        ctx.beginPath();
+        ctx.arc(x, y, 5 + pulse * 17, 0, Math.PI * 2);
+        ctx.strokeStyle = hexToRgba(r.fill, (1 - pulse) * 0.55 * localAlpha);
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
 
       ctx.beginPath();
-      ctx.arc(x, y, 5, 0, Math.PI * 2);
-      ctx.fillStyle = '#FF3B47';
+      ctx.arc(x, y, activeRegion === key ? 6.5 : 5, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(r.marker, isFocus ? localAlpha : 0.35);
       ctx.fill();
       ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 2;
       ctx.stroke();
 
+      // Label badge with white halo for razor-sharp readability
+      const lx = x + r.labelDx;
+      const ly = y + r.labelDy;
       ctx.font = '700 12.5px "Space Grotesk", sans-serif';
-      if (isLight) {
-        ctx.lineWidth = 3.5;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
-        ctx.strokeText(r.label, x + 11, y + 4);
-        ctx.fillStyle = '#0F0F0F';
-        ctx.fillText(r.label, x + 11, y + 4);
-      } else {
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillText(r.label, x + 10, y + 4);
-      }
+      ctx.textAlign = key === 'us' ? 'center' : 'left';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = `rgba(255,255,255,${isFocus ? 0.96 : 0.65})`;
+      ctx.strokeText(r.label, lx, ly);
+      ctx.fillStyle = isFocus ? '#0F172A' : 'rgba(71,85,105,0.55)';
+      ctx.fillText(r.label, lx, ly);
+      ctx.textAlign = 'left';
     });
+
+    // Subtle "Other Global Markets" label over South America neutral region
+    const oReg = MAP_REGIONS.other;
+    const [ox, oy] = project(oReg.lon, oReg.lat);
+    ctx.font = '600 11px "Space Grotesk", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+    ctx.strokeText('Other Global Markets', ox, oy);
+    ctx.fillStyle = activeRegion === 'other' ? '#0F172A' : '#52525B';
+    ctx.fillText('Other Global Markets', ox, oy);
+    ctx.textAlign = 'left';
+  }
+
+  function pointInRing(lon, lat, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0], yi = ring[i][1];
+      const xj = ring[j][0], yj = ring[j][1];
+      if (Math.abs(xi - xj) > 180) continue; // skip antimeridian wrap edge
+      const intersect = ((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function hitTestFeature(lon, lat, geo) {
+    if (!geo || !geo.features) return null;
+    for (let i = geo.features.length - 1; i >= 0; i--) {
+      const f = geo.features[i];
+      const idStr = f.id !== undefined ? String(f.id).padStart(3, '0') : '';
+      if (idStr === '010' || idStr === '260') continue;
+      const g = f.geometry;
+      if (!g) continue;
+      if (g.type === 'Polygon') {
+        if (pointInRing(lon, lat, g.coordinates[0])) return f;
+      } else if (g.type === 'MultiPolygon') {
+        for (const poly of g.coordinates) {
+          if (pointInRing(lon, lat, poly[0])) return f;
+        }
+      }
+    }
+    return null;
   }
 
   async function initWorldMap(canvasId) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return;
     const geo = await loadWorldGeo();
-    let time = 0;
+    const tooltip = document.getElementById('lpMapTooltip');
+    const legendBtns = Array.from(document.querySelectorAll('#lpMapLegend [data-region-key]'));
+    const isReduced = reducedMotion();
+
+    let time = 0.15;
+    let reveal = isReduced ? 1 : 0;
+    let hasEntered = isReduced;
+    let lockedRegion = null;
+    let hoveredRegion = null;
+    let hoveredFeature = null;
     let visible = true;
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.05 });
-      obs.observe(canvas);
+
+    const getActive = () => lockedRegion || hoveredRegion || null;
+
+    function syncLegendUI() {
+      const act = getActive();
+      legendBtns.forEach((btn) => {
+        const k = btn.dataset.regionKey;
+        btn.classList.toggle('is-active', k === act);
+        btn.classList.toggle('is-dim', Boolean(act && k !== act));
+        btn.setAttribute('aria-pressed', String(k === lockedRegion));
+      });
     }
+
+    function showTooltip(clientX, clientY, rKey, countryName) {
+      if (!tooltip || !rKey) return;
+      const reg = MAP_REGIONS[rKey];
+      const wrapRect = canvas.parentElement.getBoundingClientRect();
+      tooltip.innerHTML = `
+        <div class="lp-gmr-tt-top">
+          <i style="background:${reg.fill};"></i>
+          <strong>${countryName ? `${countryName} (${reg.label})` : reg.label}</strong>
+        </div>
+        <div class="lp-gmr-tt-tier">${reg.tier}</div>
+        <div class="lp-gmr-tt-desc">${reg.summary}</div>
+      `;
+      const x = Math.max(12, Math.min(wrapRect.width - 252, clientX - wrapRect.left + 14));
+      const y = Math.max(10, Math.min(wrapRect.height - 96, clientY - wrapRect.top - 16));
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${y}px`;
+      tooltip.classList.add('is-visible');
+      tooltip.setAttribute('aria-hidden', 'false');
+    }
+
+    function hideTooltip() {
+      if (!tooltip) return;
+      tooltip.classList.remove('is-visible');
+      tooltip.setAttribute('aria-hidden', 'true');
+    }
+
+    // Legend interactivity (hover preview + click toggle lock)
+    legendBtns.forEach((btn) => {
+      const k = btn.dataset.regionKey;
+      btn.addEventListener('pointerenter', () => {
+        if (!lockedRegion) {
+          hoveredRegion = k;
+          syncLegendUI();
+          draw();
+        }
+      });
+      btn.addEventListener('pointerleave', () => {
+        if (!lockedRegion) {
+          hoveredRegion = null;
+          syncLegendUI();
+          draw();
+        }
+      });
+      btn.addEventListener('click', () => {
+        lockedRegion = lockedRegion === k ? null : k;
+        hoveredRegion = null;
+        syncLegendUI();
+        draw();
+      });
+    });
+
+    // Canvas hover & mobile tap hit-testing
+    const unproject = (px, py) => {
+      const rect = canvas.getBoundingClientRect();
+      const nx = (px - rect.left) / rect.width;
+      const ny = (py - rect.top) / rect.height;
+      return [nx * 360 - 180, 84 - ny * 146];
+    };
+
+    const handlePointer = (ev, isClick = false) => {
+      const [lon, lat] = unproject(ev.clientX, ev.clientY);
+      const feat = hitTestFeature(lon, lat, geo);
+      if (feat) {
+        const rKey = getFeatureRegion(feat);
+        const cName = (feat.properties && feat.properties.name) || '';
+        hoveredFeature = feat;
+        hoveredRegion = rKey;
+        if (isClick) lockedRegion = (lockedRegion === rKey ? null : rKey);
+        canvas.style.cursor = 'pointer';
+        showTooltip(ev.clientX, ev.clientY, rKey, cName);
+      } else {
+        hoveredFeature = null;
+        hoveredRegion = null;
+        if (isClick) lockedRegion = null;
+        canvas.style.cursor = 'default';
+        hideTooltip();
+      }
+      syncLegendUI();
+      draw();
+    };
+
+    canvas.addEventListener('pointermove', (ev) => {
+      if (ev.pointerType === 'mouse') handlePointer(ev, false);
+    });
+    canvas.addEventListener('click', (ev) => handlePointer(ev, true));
+    canvas.addEventListener('pointerleave', () => {
+      hoveredFeature = null;
+      hoveredRegion = null;
+      hideTooltip();
+      syncLegendUI();
+      draw();
+    });
+
+    function draw() {
+      drawAccurateWorldMapCanvas(canvas, geo, {
+        time,
+        reveal,
+        activeRegion: getActive(),
+        hoveredFeature
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && !hasEntered) {
+          hasEntered = true;
+        }
+      }, { threshold: 0.18 });
+      obs.observe(canvas);
+    } else {
+      hasEntered = true;
+      reveal = 1;
+    }
+
     const tick = () => {
       if (!document.hidden && visible) {
-        if (!reducedMotion()) time += 0.008;
-        drawAccurateWorldMapCanvas(canvas, geo, { time });
+        if (!isReduced) {
+          time += 0.008;
+          if (hasEntered && reveal < 1) {
+            reveal = Math.min(1, reveal + 0.034);
+          }
+        }
+        draw();
       }
-      if (!reducedMotion()) requestAnimationFrame(tick);
+      if (!isReduced) requestAnimationFrame(tick);
     };
-    drawAccurateWorldMapCanvas(canvas, geo, { time: 0.2 });
-    if (!reducedMotion()) requestAnimationFrame(tick);
+
+    draw();
+    if (!isReduced) requestAnimationFrame(tick);
   }
 
   /* ------------------------------------------------------------------------

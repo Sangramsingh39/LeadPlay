@@ -62,9 +62,9 @@
       }
       if (statusEl) {
         statusEl.textContent = !state.supported
-          ? 'Browser speech synthesis unavailable — showing script transcript.'
+          ? 'Browser speech synthesis unavailable. Showing script transcript.'
           : state.enabled
-            ? 'Web Speech API narration (MP3-ready)'
+            ? 'Voice narration active'
             : 'Sound muted';
       }
       if (transcriptEl) {

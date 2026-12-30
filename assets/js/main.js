@@ -41,14 +41,52 @@
       el.textContent = String(cfg.brand.year);
     });
 
-    // Official email (show only if supplied, otherwise clear configurable note)
+    // Official email (show only if supplied, otherwise keep clean hidden/empty state)
     document.querySelectorAll('[data-lp-email]').forEach((el) => {
       if (cfg.contact.officialEmail) {
         el.textContent = cfg.contact.officialEmail;
         if (el.tagName === 'A') el.href = `mailto:${cfg.contact.officialEmail}`;
+        const row = el.closest('[data-lp-contact-row]');
+        if (row) row.style.display = '';
       } else {
-        el.textContent = cfg.contact.emailPlaceholderNote;
+        el.textContent = '';
         if (el.tagName === 'A') el.removeAttribute('href');
+        const row = el.closest('[data-lp-contact-row]');
+        if (row) row.style.display = 'none';
+      }
+    });
+
+    // Official website URL (show only if supplied)
+    document.querySelectorAll('[data-lp-website]').forEach((el) => {
+      if (cfg.contact.officialWebsiteUrl) {
+        el.textContent = cfg.contact.officialWebsiteUrl;
+        if (el.tagName === 'A') el.href = cfg.contact.officialWebsiteUrl;
+      } else {
+        el.textContent = '';
+        if (el.tagName === 'A') el.removeAttribute('href');
+      }
+    });
+
+    // Official phone & address (show only if supplied)
+    document.querySelectorAll('[data-lp-phone]').forEach((el) => {
+      const row = el.closest('[data-lp-contact-row]');
+      if (cfg.contact.officialPhone) {
+        el.textContent = cfg.contact.officialPhone;
+        if (el.tagName === 'A') el.href = `tel:${cfg.contact.officialPhone.replace(/\s+/g, '')}`;
+        if (row) row.style.display = '';
+      } else {
+        el.textContent = '';
+        if (row) row.style.display = 'none';
+      }
+    });
+    document.querySelectorAll('[data-lp-address]').forEach((el) => {
+      const row = el.closest('[data-lp-contact-row]');
+      if (cfg.contact.registeredAddress) {
+        el.textContent = cfg.contact.registeredAddress;
+        if (row) row.style.display = '';
+      } else {
+        el.textContent = '';
+        if (row) row.style.display = 'none';
       }
     });
 
@@ -62,7 +100,8 @@
     socialWrap.forEach((wrap) => {
       const configured = entries.filter((e) => Boolean(cfg.social[e.key]));
       if (!configured.length) {
-        wrap.innerHTML = `<span class="lp-tag-pending">Social profiles configurable in config.js</span>`;
+        wrap.innerHTML = '';
+        wrap.style.display = 'none';
         return;
       }
       wrap.innerHTML = configured.map((e) => `
@@ -100,37 +139,37 @@
 
     const STAGE_VISUALS = {
       '01': {
-        img: 'assets/images/hero/hero-philosophy.jpg',
+        img: 'assets/images/photos/philosophy.jpg',
         tag: 'ICP · Value · Goals',
         caption: 'Filtering unfocused noise into clear positioning and target opportunities.',
         steps: ['Your Solution', 'Core Value', 'Target ICP', 'Clear Goal']
       },
       '02': {
-        img: 'assets/images/hero/hero-market-intel.jpg',
+        img: 'assets/images/photos/market-intel.jpg',
         tag: 'Org · Role · Intent',
         caption: 'Mapping organisations, buying committees, and real stakeholder priorities.',
         steps: ['Target Sector', 'Account Map', 'Key Roles', 'Verified Fit']
       },
       '03': {
-        img: 'assets/images/hero/hero-demand-gen.jpg',
+        img: 'assets/images/photos/demand-gen.jpg',
         tag: 'Content · Reach · Fit',
         caption: 'Delivering relevant insights that build recognition and genuine interest.',
         steps: ['Right Message', 'Smart Reach', 'Engagement', 'Warm Interest']
       },
       '04': {
-        img: 'assets/images/hero/hero-bd-outreach.jpg',
+        img: 'assets/images/photos/bd-outreach.jpg',
         tag: 'Human Dialogue',
         caption: 'Opening respectful, research-led conversations as your extended team.',
         steps: ['Researched Intro', 'Live Dialogue', 'Active Listen', 'Mutual Context']
       },
       '05': {
-        img: 'assets/images/hero/hero-qualification.jpg',
+        img: 'assets/images/photos/qualification.jpg',
         tag: 'Budget · Auth · Need · Time',
         caption: 'Clarifying challenges, priorities, decision paths, and commercial readiness.',
         steps: ['Budget', 'Authority', 'Need', 'Timeline']
       },
       '06': {
-        img: 'assets/images/hero/hero-appointment.jpg',
+        img: 'assets/images/photos/appointment.jpg',
         tag: 'Calendar · Confirmed',
         caption: 'Turning qualified conversations into scheduled meetings with clear briefs.',
         steps: ['Fit Verified', 'Slot Matched', 'Prep Brief', 'Meeting Set ✓']
@@ -224,7 +263,7 @@
 
       if (listenBtn) {
         listenBtn.dataset.narrationId = `approach-${s.num}`;
-        listenBtn.dataset.narrationTitle = `Approach — ${s.title}`;
+        listenBtn.dataset.narrationTitle = `Approach: ${s.title}`;
         listenBtn.dataset.narration = s.narration;
       }
     };
@@ -305,12 +344,17 @@
     const legalTitle = document.getElementById('lpLegalModalTitle');
     const legalBody = document.getElementById('lpLegalModalBody');
     const optOutModal = document.getElementById('lpOptOutModal');
+    let lastTrigger = null;
 
     const closeModal = (m) => {
-      if (!m) return;
+      if (!m || !m.classList.contains('is-open')) return;
       m.classList.remove('is-open');
       m.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+        lastTrigger = null;
+      }
     };
 
     document.addEventListener('click', (e) => {
@@ -319,18 +363,55 @@
         const key = legalTrigger.dataset.legal;
         const draft = window.LEADPLAY_CONTENT.legalDrafts[key];
         if (draft) {
+          lastTrigger = legalTrigger;
           if (legalTitle) legalTitle.textContent = draft.title;
-          if (legalBody) legalBody.innerHTML = draft.body;
+          if (legalBody) {
+            legalBody.innerHTML = draft.body;
+            legalBody.scrollTop = 0;
+            if (key === 'privacy' && window.LEADPLAY_CONFIG && window.LEADPLAY_CONFIG.contact) {
+              const contactCfg = window.LEADPLAY_CONFIG.contact;
+              const block = legalBody.querySelector('#lpPrivacyContactBlock');
+              const emailRow = legalBody.querySelector('#lpPrivacyMetaEmail');
+              const webRow = legalBody.querySelector('#lpPrivacyMetaWebsite');
+              const addrRow = legalBody.querySelector('#lpPrivacyMetaAddress');
+              const emailSpan = legalBody.querySelector('[data-lp-email]');
+              const webSpan = legalBody.querySelector('[data-lp-website]');
+              const addrSpan = legalBody.querySelector('[data-lp-address]');
+              let hasAny = false;
+              if (contactCfg.officialEmail && emailRow && emailSpan) {
+                emailSpan.textContent = contactCfg.officialEmail;
+                emailRow.style.display = '';
+                hasAny = true;
+              }
+              if (contactCfg.officialWebsiteUrl && webRow && webSpan) {
+                webSpan.textContent = contactCfg.officialWebsiteUrl;
+                webRow.style.display = '';
+                hasAny = true;
+              }
+              if (contactCfg.registeredAddress && addrRow && addrSpan) {
+                addrSpan.textContent = contactCfg.registeredAddress;
+                addrRow.style.display = '';
+                hasAny = true;
+              }
+              if (block) block.style.display = hasAny ? '' : 'none';
+            }
+          }
           legalModal.classList.add('is-open');
           legalModal.setAttribute('aria-hidden', 'false');
           document.body.style.overflow = 'hidden';
+          const closeBtn = legalModal.querySelector('[data-modal-close]');
+          if (closeBtn) closeBtn.focus();
         }
       }
 
-      if (e.target.closest('[data-open-optout]') && optOutModal) {
+      const optOutTrigger = e.target.closest('[data-open-optout]');
+      if (optOutTrigger && optOutModal) {
+        lastTrigger = optOutTrigger;
         optOutModal.classList.add('is-open');
         optOutModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        const closeBtn = optOutModal.querySelector('[data-modal-close]');
+        if (closeBtn) closeBtn.focus();
       }
 
       if (e.target.closest('[data-modal-close]') || e.target.classList.contains('lp-modal-backdrop')) {

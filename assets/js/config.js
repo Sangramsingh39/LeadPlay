@@ -14,10 +14,16 @@ window.LEADPLAY_CONFIG = {
 
   /* Leave blank or placeholder until official client values are supplied */
   contact: {
-    officialEmail: '', // e.g. 'hello@yourdomain.com' — left blank so no fake email is shown
-    emailPlaceholderNote: 'Official business email pending client confirmation',
-    formEndpoint: '', // Configure backend endpoint (e.g. Formspree/API) to enable live delivery
-    optOutEndpoint: '', // Configure backend endpoint for email opt-out processing
+    officialEmail: '', // Supplied by Albert prior to launch
+    officialPhone: '', // Supplied by Albert prior to launch (do not add to enquiry form without approval)
+    campaignEmail: '', // Supplied by Albert prior to launch
+    optOutNotificationEmail: '', // Recipient email for New Email Opt-out Request notifications
+    registeredAddress: '', // Supplied by Albert prior to launch
+    officialWebsiteUrl: '', // Supplied by Albert prior to launch
+    privacyEffectiveDate: '', // Effective date for Privacy Policy before launch
+    emailPlaceholderNote: '',
+    formEndpoint: '', // Configure backend endpoint to enable live delivery
+    optOutEndpoint: '', // Configure backend endpoint for email opt-out processing & suppression
     demoMode: true // Automatically true if formEndpoint is empty
   },
 

@@ -686,7 +686,7 @@
           const items = [
             { k: 'Role', v: 'Decision-Maker ✓', c: '#34D399' },
             { k: 'Sector', v: 'B2B Cloud / SaaS', c: '#60A5FA' },
-            { k: 'Region', v: 'United States', c: '#CBD5E1' },
+            { k: 'Region', v: 'APAC · Europe · MENA', c: '#CBD5E1' },
             { k: 'Intent', v: 'High Relevance', c: '#FBBF24' }
           ];
           items.forEach((it, i) => {

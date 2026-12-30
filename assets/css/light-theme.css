@@ -288,6 +288,20 @@ body.lp-theme-light .lp-scene-index {
 body.lp-theme-light .lp-hero-title {
   color: #0F0F0F;
 }
+body.lp-theme-light .lp-hero-title-3line .lp-title-line {
+  display: block;
+}
+body.lp-theme-light .lp-hero-title-3line {
+  font-size: clamp(2.15rem, 3.8vw, 3.55rem);
+  line-height: 1.09;
+  letter-spacing: -0.028em;
+}
+@media (max-width: 767.98px) {
+  body.lp-theme-light .lp-hero-title-3line {
+    font-size: clamp(1.55rem, 6.8vw, 2.05rem);
+    line-height: 1.13;
+  }
+}
 
 body.lp-theme-light .lp-hero-subtitle {
   color: #3F3F46;
@@ -356,12 +370,13 @@ body.lp-theme-light .lp-story-stage.is-light-art img.lp-story-render {
   height: 100%;
   opacity: 1;
   object-fit: cover;
-  object-position: center;
-  border-radius: 0;
-  mix-blend-mode: multiply;
-  filter: brightness(1.045) contrast(1.05);
-  -webkit-mask-image: radial-gradient(ellipse 96% 92% at 50% 50%, #000 70%, transparent 100%);
-  mask-image: radial-gradient(ellipse 96% 92% at 50% 50%, #000 70%, transparent 100%);
+  object-position: center 25%;
+  border-radius: 18px;
+  mix-blend-mode: normal;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  box-shadow: 0 20px 52px rgba(15, 23, 42, 0.12);
 }
 body.lp-theme-light .lp-story-stage.is-light-art .lp-dual-pane,
 body.lp-theme-light .lp-story-stage.is-light-art .lp-dual-pane[data-dual-pane="tracker"] {
@@ -755,23 +770,169 @@ body.lp-theme-light .lp-industry-card:hover {
   box-shadow: 0 18px 38px rgba(15, 15, 15, 0.11);
 }
 
-/* Light-Theme World Map Card — Crisp White + Cool Grey Continents + Crimson Target Markets */
+/* Global Market Reach — Clean White Card with Non-Red Regional Palette */
 body.lp-theme-light .lp-world-map-card {
-  background: radial-gradient(ellipse at 50% 42%, rgba(255, 59, 71, 0.06), #FFFFFF 72%);
-  border: 1px solid rgba(15, 15, 15, 0.10);
-  box-shadow: 0 20px 52px rgba(15, 15, 15, 0.08);
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 20px 52px rgba(15, 23, 42, 0.07);
+  padding: 26px 28px 22px;
 }
 body.lp-theme-light .lp-world-map-card h3,
 body.lp-theme-light .lp-world-map-card .lp-title-md {
-  color: #0F0F0F;
+  color: #0F172A;
 }
-body.lp-theme-light .lp-world-map-card p {
-  color: #52525B !important;
+body.lp-theme-light .lp-world-map-card .lp-gmr-desc {
+  font-size: 0.90rem;
+  color: #475569;
+  max-width: 760px;
 }
-body.lp-theme-light .lp-world-map-card .lp-tag-illustrative {
-  background: #F4F4F5;
-  border-color: rgba(15, 15, 15, 0.12);
-  color: #3F3F46;
+.lp-gmr-canvas-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+.lp-gmr-canvas-wrap canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.lp-gmr-tooltip {
+  position: absolute;
+  z-index: 6;
+  min-width: 195px;
+  max-width: 245px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.lp-gmr-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.lp-gmr-tt-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--lp-font-display);
+  font-size: 0.80rem;
+  color: #0F172A;
+  margin-bottom: 2px;
+}
+.lp-gmr-tt-top i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.lp-gmr-tt-tier {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748B;
+  margin-bottom: 4px;
+}
+.lp-gmr-tt-desc {
+  font-size: 0.74rem;
+  color: #334155;
+  line-height: 1.38;
+}
+.lp-gmr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 22px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+.lp-gmr-legend-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+}
+.lp-gmr-group-label {
+  font-family: var(--lp-font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748B;
+  margin-right: 4px;
+}
+.lp-gmr-legend-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(15, 23, 42, 0.12);
+}
+.lp-gmr-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  color: #1E293B;
+  font-family: var(--lp-font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lp-gmr-legend-item:hover {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.28);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+}
+.lp-gmr-legend-item.is-active {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+.lp-gmr-legend-item.is-dim {
+  opacity: 0.48;
+}
+.lp-gmr-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.lp-gmr-note {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 0.74rem;
+  color: #64748B;
+}
+@media (max-width: 1099.98px) {
+  .lp-gmr-legend-divider {
+    display: none;
+  }
+}
+@media (max-width: 767.98px) {
+  body.lp-theme-light .lp-world-map-card {
+    padding: 18px 16px 16px;
+  }
+  .lp-gmr-tooltip {
+    max-width: 210px;
+  }
 }
 
 /* Render Frames */
@@ -1261,7 +1422,7 @@ body.lp-theme-light .lp-social-btn:hover {
 }
 
 body.lp-theme-light .lp-modal-backdrop {
-  background: rgba(15, 15, 15, 0.45);
+  background: rgba(15, 15, 15, 0.50);
 }
 body.lp-theme-light .lp-modal-card {
   background: #FFFFFF;
@@ -1272,6 +1433,96 @@ body.lp-theme-light .lp-modal-card {
 body.lp-theme-light .lp-modal-body,
 body.lp-theme-light .lp-modal-body h4 {
   color: #27272A;
+}
+
+/* Enhanced Readable Legal Policy Modal (Privacy Policy & Cookie Policy) */
+#lpLegalModal .lp-modal-card {
+  width: min(780px, 100%);
+  max-height: min(86vh, 880px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border-top: 3px solid #FF3B47;
+}
+#lpLegalModal .lp-modal-header {
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 20px 28px;
+  margin-bottom: 0;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(15, 15, 15, 0.08);
+}
+#lpLegalModal .lp-modal-header .lp-title-md {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  color: #0F0F0F;
+}
+#lpLegalModal .lp-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 24px 32px 32px;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: #27272A;
+  scroll-behavior: smooth;
+}
+#lpLegalModal .lp-modal-body p {
+  margin: 0 0 14px;
+}
+#lpLegalModal .lp-modal-body h4 {
+  margin: 24px 0 10px;
+  font-family: var(--lp-font-display, 'Space Grotesk', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0F0F0F;
+  letter-spacing: -0.01em;
+}
+#lpLegalModal .lp-modal-body h4:first-child {
+  margin-top: 0;
+}
+#lpLegalModal .lp-modal-body h5 {
+  margin: 16px 0 8px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #18181B;
+}
+#lpLegalModal .lp-modal-body ul,
+#lpLegalModal .lp-modal-body ol {
+  margin: 8px 0 16px;
+  padding-left: 22px;
+}
+#lpLegalModal .lp-modal-body li {
+  margin-bottom: 8px;
+  line-height: 1.65;
+}
+#lpLegalModal .lp-modal-body li:last-child {
+  margin-bottom: 0;
+}
+#lpLegalModal .lp-policy-divider {
+  border: 0;
+  border-top: 1px solid rgba(15, 15, 15, 0.10);
+  margin: 24px 0 20px;
+}
+#lpLegalModal .lp-btn-icon:focus-visible {
+  outline: 2px solid #FF3B47;
+  outline-offset: 2px;
+}
+@media (max-width: 575.98px) {
+  #lpLegalModal .lp-modal-card {
+    max-height: 90vh;
+    border-radius: 18px;
+  }
+  #lpLegalModal .lp-modal-header {
+    padding: 16px 20px;
+  }
+  #lpLegalModal .lp-modal-body {
+    padding: 20px 20px 26px;
+    font-size: 0.92rem;
+    line-height: 1.68;
+  }
 }
 
 body.lp-theme-light .lp-label {
