@@ -572,6 +572,21 @@ body.lp-theme-light .lp-footer-bottom {
   border-top-color: rgba(15, 15, 15, 0.10);
   color: #6B7280;
 }
+.lp-footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+}
+.lp-footer-credit strong {
+  color: #0F0F0F;
+  font-weight: 600;
+}
+.lp-footer-heart {
+  color: #FF3B47;
+  flex-shrink: 0;
+  transform: translateY(-0.5px);
+}
 
 body.lp-theme-light .lp-modal-card {
   background: #FFFFFF;
