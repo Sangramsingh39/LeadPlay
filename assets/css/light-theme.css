@@ -174,12 +174,11 @@ body.lp-theme-light .lp-brand:hover {
 }
 
 .lp-nav-official-logo {
-  height: 46px;
+  height: 44px;
   width: auto;
-  aspect-ratio: 431 / 164;
+  aspect-ratio: 1870 / 576;
   object-fit: contain;
   background: transparent;
-  mix-blend-mode: multiply;
   display: block;
 }
 
@@ -1467,7 +1466,6 @@ body.lp-theme-light .lp-modal-body h4 {
   font-size: 0.96rem;
   line-height: 1.75;
   color: #27272A;
-  scroll-behavior: smooth;
 }
 #lpLegalModal .lp-modal-body p {
   margin: 0 0 14px;
@@ -1505,6 +1503,24 @@ body.lp-theme-light .lp-modal-body h4 {
   border: 0;
   border-top: 1px solid rgba(15, 15, 15, 0.10);
   margin: 24px 0 20px;
+}
+#lpLegalModal .lp-policy-contact-details {
+  margin: 14px 0 18px;
+  padding: 16px 20px;
+  background: #F9F9FB;
+  border: 1px solid rgba(15, 15, 15, 0.08);
+  border-left: 3px solid #FF3B47;
+  border-radius: 10px;
+}
+#lpLegalModal .lp-policy-contact-details p {
+  margin: 0 0 8px;
+}
+#lpLegalModal .lp-policy-contact-details p:last-child {
+  margin-bottom: 0;
+}
+#lpLegalModal .lp-policy-contact-details a {
+  color: #D92632;
+  text-decoration: underline;
 }
 #lpLegalModal .lp-btn-icon:focus-visible {
   outline: 2px solid #FF3B47;

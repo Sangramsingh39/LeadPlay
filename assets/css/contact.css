@@ -164,12 +164,11 @@ body.lp-theme-light .lp-brand:hover {
 }
 
 .lp-nav-official-logo {
-  height: 46px;
+  height: 44px;
   width: auto;
-  aspect-ratio: 431 / 164;
+  aspect-ratio: 1870 / 576;
   object-fit: contain;
   background: transparent;
-  mix-blend-mode: multiply;
   display: block;
 }
 
@@ -583,6 +582,113 @@ body.lp-theme-light .lp-modal-card {
 body.lp-theme-light .lp-modal-body,
 body.lp-theme-light .lp-modal-body h4 {
   color: #27272A;
+}
+
+/* Enhanced Readable Legal Policy Modal (mirrors light-theme.css) */
+#lpLegalModal .lp-modal-card {
+  width: min(780px, 100%);
+  max-height: min(86vh, 880px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border-top: 3px solid #FF3B47;
+}
+#lpLegalModal .lp-modal-header {
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 20px 28px;
+  margin-bottom: 0;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(15, 15, 15, 0.08);
+}
+#lpLegalModal .lp-modal-header .lp-title-md {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  color: #0F0F0F;
+}
+#lpLegalModal .lp-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 24px 32px 32px;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: #27272A;
+}
+#lpLegalModal .lp-modal-body p {
+  margin: 0 0 14px;
+}
+#lpLegalModal .lp-modal-body h4 {
+  margin: 24px 0 10px;
+  font-family: var(--lp-font-display, 'Space Grotesk', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0F0F0F;
+  letter-spacing: -0.01em;
+}
+#lpLegalModal .lp-modal-body h4:first-child {
+  margin-top: 0;
+}
+#lpLegalModal .lp-modal-body h5 {
+  margin: 16px 0 8px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #18181B;
+}
+#lpLegalModal .lp-modal-body ul,
+#lpLegalModal .lp-modal-body ol {
+  margin: 8px 0 16px;
+  padding-left: 22px;
+}
+#lpLegalModal .lp-modal-body li {
+  margin-bottom: 8px;
+  line-height: 1.65;
+}
+#lpLegalModal .lp-modal-body li:last-child {
+  margin-bottom: 0;
+}
+#lpLegalModal .lp-policy-divider {
+  border: 0;
+  border-top: 1px solid rgba(15, 15, 15, 0.10);
+  margin: 24px 0 20px;
+}
+#lpLegalModal .lp-policy-contact-details {
+  margin: 14px 0 18px;
+  padding: 16px 20px;
+  background: #F9F9FB;
+  border: 1px solid rgba(15, 15, 15, 0.08);
+  border-left: 3px solid #FF3B47;
+  border-radius: 10px;
+}
+#lpLegalModal .lp-policy-contact-details p {
+  margin: 0 0 8px;
+}
+#lpLegalModal .lp-policy-contact-details p:last-child {
+  margin-bottom: 0;
+}
+#lpLegalModal .lp-policy-contact-details a {
+  color: #D92632;
+  text-decoration: underline;
+}
+#lpLegalModal .lp-btn-icon:focus-visible {
+  outline: 2px solid #FF3B47;
+  outline-offset: 2px;
+}
+@media (max-width: 575.98px) {
+  #lpLegalModal .lp-modal-card {
+    max-height: 90vh;
+    border-radius: 18px;
+  }
+  #lpLegalModal .lp-modal-header {
+    padding: 16px 20px;
+  }
+  #lpLegalModal .lp-modal-body {
+    padding: 20px 20px 26px;
+    font-size: 0.92rem;
+    line-height: 1.68;
+  }
 }
 
 body.lp-theme-light .lp-btn-icon {

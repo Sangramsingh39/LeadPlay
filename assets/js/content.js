@@ -360,20 +360,183 @@ window.LEADPLAY_CONTENT = {
 
   /* ------------------------------------------------------------------------
      Legal Content (Customer-facing Policies)
-     Full 15-section Privacy Policy document to be pasted verbatim when supplied.
+     Official 15-section client-provided Privacy Policy & Section 11 Cookie Policy.
      ------------------------------------------------------------------------ */
   legalDrafts: {
     privacy: {
       title: 'Privacy Policy',
-      body: `<p>LEADPLAY is committed to handling business and enquiry information responsibly and transparently.</p>
-        <h4>Publication Notice</h4>
-        <p>The full official LEADPLAY Privacy Policy is being finalised with approved contact details, registered office information, and effective date.</p>
-        <div id="lpPrivacyContactBlock" style="display:none;">
-          <h4>Contact Details</h4>
-          <p id="lpPrivacyMetaEmail" style="display:none;">Email: <span data-lp-email></span></p>
-          <p id="lpPrivacyMetaWebsite" style="display:none;">Website: <span data-lp-website></span></p>
+      body: `<h4>1) Introduction:</h4>
+        <p>At LEADPLAY, we believe that meaningful business relationships are built on trust, transparency and responsible communication.</p>
+        <p>We are committed to respecting individual privacy and protecting the personal and professional information that we handle in the course of our business operations.</p>
+        <p>This Privacy Policy explains how LEADPLAY collects, uses, processes, stores, shares and protects information in connection with our website, business operations and professional services, including B2B lead generation, demand generation, email marketing, telemarketing, market research, prospect identification and appointment setting.</p>
+        <p>This policy applies to our website visitors, clients, prospective clients, business contacts and individuals whose professional information may be processed as part of client directed campaigns.</p>
+
+        <h4>2. Information We Collect</h4>
+        <p>Depending on the nature of your interaction with LEADPLAY, we may collect or process the following categories of information.</p>
+        <h5>A. Client and Business Information</h5>
+        <p>Information relating to our clients, prospective clients and business representatives, including:</p>
+        <ul>
+          <li>Names and professional designations.</li>
+          <li>Company names and business details.</li>
+          <li>Business email addresses and telephone numbers.</li>
+          <li>Business correspondence and communication records.</li>
+          <li>Service requirements, campaign instructions and project related information.</li>
+          <li>Billing and invoicing details.</li>
+        </ul>
+        <h5>B. Professional and Prospect Information</h5>
+        <p>As part of our B2B lead generation and market research services, we may process relevant professional information relating to business representatives and decision makers, including:</p>
+        <ul>
+          <li>Names and professional designations.</li>
+          <li>Job titles, departments and seniority levels.</li>
+          <li>Company names, industry classifications and business locations.</li>
+          <li>Professional email addresses and business telephone numbers.</li>
+          <li>Publicly available professional profiles and business information.</li>
+          <li>Business requirements, areas of interest and campaign engagement information.</li>
+        </ul>
+        <p>We seek to limit the information processed to details relevant to the business purpose and scope of the respective campaign.</p>
+        <h5>C. Website and Technical Information</h5>
+        <p>When individuals visit our website, certain technical information may be collected, including IP addresses, browser types, device information, website usage data and cookie related information, where applicable.</p>
+
+        <h4>3. How We Collect Information</h4>
+        <p>LEADPLAY may collect or process information through various sources and methods including:</p>
+        <ul>
+          <li>Direct enquiries and communications.</li>
+          <li>Website enquiry forms and business contact submissions.</li>
+          <li>Publicly available business directories and professional sources.</li>
+          <li>Market research and industry databases.</li>
+          <li>Information and campaign requirements provided by our clients.</li>
+          <li>Third party business research and data service providers.</li>
+          <li>Email interactions and telemarketing engagements.</li>
+        </ul>
+        <p>We make reasonable efforts to ensure that information used in our activities is relevant to the intended business purpose and handled in accordance with applicable privacy and data protection requirements.</p>
+
+        <h4>4. How We Use Information</h4>
+        <p>Information collected or processed by LEADPLAY may be used for the following purposes:</p>
+        <ul>
+          <li>Delivering B2B lead generation and demand generation services.</li>
+          <li>Identifying relevant businesses and decision makers.</li>
+          <li>Conducting market research and prospect identification.</li>
+          <li>Initiating relevant professional conversations through email and telephone.</li>
+          <li>Understanding business requirements and assessing potential interest.</li>
+          <li>Supporting lead qualification and sales development activities.</li>
+          <li>Facilitating introductions and business appointments.</li>
+          <li>Managing client relationships and service delivery.</li>
+          <li>Responding to business enquiries.</li>
+          <li>Maintaining operational, contractual and financial records.</li>
+          <li>Improving our website, services and internal processes.</li>
+          <li>Complying with applicable legal and regulatory requirements.</li>
+        </ul>
+        <p>We aim to process information only for specified and legitimate business purposes, subject to applicable law.</p>
+
+        <h4>5. Client Directed Lead Generation and Data Processing</h4>
+        <p>LEADPLAY operates exclusively as a B2B lead and demand generation service provider working on behalf of its clients.</p>
+        <p>Our services are designed to help businesses identify relevant prospects, engage with decision makers and facilitate meaningful business conversations through email marketing, telemarketing and other agreed outreach activities.</p>
+        <p>We do not independently sell, rent, distribute or commercially exploit prospect databases or lead information generated through client campaigns.</p>
+        <p>Information processed through our lead generation activities is used for delivering the agreed services to the respective client, in accordance with the campaign requirements, contractual arrangements and applicable legal obligations.</p>
+        <p>Depending on the nature of the engagement, LEADPLAY may:</p>
+        <ul>
+          <li>Conduct market research and identify relevant businesses.</li>
+          <li>Research and identify appropriate business decision makers.</li>
+          <li>Process relevant professional contact information.</li>
+          <li>Initiate business communications through email and telephone.</li>
+          <li>Understand and qualify business requirements.</li>
+          <li>Record relevant campaign interactions and expressions of interest.</li>
+          <li>Facilitate introductions and appointments between prospective customers and our clients.</li>
+        </ul>
+        <p>We do not use client campaign data to independently build, market or commercially distribute prospect databases for unrelated third parties.</p>
+        <p>Where LEADPLAY processes personal information on behalf of a client, the processing will be governed by the applicable service agreement, documented client instructions and relevant data protection obligations.</p>
+
+        <h4>6. Email Marketing and Telemarketing</h4>
+        <p>Email marketing and telemarketing are two of the primary channels through which LEADPLAY delivers its B2B lead and demand generation services.</p>
+        <p>Our outreach activities are intended to facilitate relevant professional and business to business conversations.</p>
+        <p>Depending on the campaign requirements and applicable legal permissions, we may:</p>
+        <ul>
+          <li>Introduce relevant business products, services and solutions.</li>
+          <li>Share information that may be relevant to a prospect's professional responsibilities or business requirements.</li>
+          <li>Initiate conversations with appropriate business representatives.</li>
+          <li>Understand business challenges and areas of interest.</li>
+          <li>Assess potential interest in a client's products or services.</li>
+          <li>Facilitate business meetings and appointments where appropriate.</li>
+        </ul>
+        <p>We aim to ensure that our communication activities are relevant, professional and aligned with applicable privacy, electronic communication, anti spam and telecommunications regulations.</p>
+        <p>We respect individual communication preferences. Individuals who do not wish to receive further communications may request to opt out through the communication received or by contacting LEADPLAY directly.</p>
+        <p>Where applicable, we take reasonable steps to honour opt out requests and maintain suppression records to prevent further unwanted communications.</p>
+        <p>For telemarketing activities in India, applicable TRAI commercial communication requirements, including relevant registration, consent, preference and Do Not Disturb requirements, will be taken into consideration.</p>
+
+        <h4>7. Client Responsibilities and Information Sharing</h4>
+        <p>LEADPLAY works in collaboration with its clients to deliver agreed lead generation and demand generation programmes.</p>
+        <p>Our clients are responsible for ensuring that their campaign objectives, instructions, intended use of prospect information and subsequent marketing activities comply with applicable laws and regulations.</p>
+        <p>Where LEADPLAY processes personal information on behalf of a client, the respective client may determine the purpose and manner of processing, subject to the applicable legal framework and contractual arrangements.</p>
+        <p>Information relating to qualified leads, prospect interactions, business requirements and campaign outcomes may be shared with the respective client strictly for the delivery of the agreed services.</p>
+        <p>LEADPLAY does not disclose client campaign information to unrelated third parties for their independent marketing or commercial use.</p>
+        <p>We may also share limited information with authorised technology providers, CRM platforms, email service providers, telecommunications partners and other service providers where necessary to support our business operations and deliver our services.</p>
+        <p>Such sharing is limited to the relevant operational requirements and subject to appropriate contractual and confidentiality safeguards.</p>
+
+        <h4>8. Data Storage, Security and Confidentiality</h4>
+        <p>LEADPLAY takes reasonable technical and organisational measures to safeguard information against unauthorised access, disclosure, alteration, loss or misuse.</p>
+        <p>These measures may include:</p>
+        <ul>
+          <li>Restricted access to information based on business requirements.</li>
+          <li>Appropriate access controls and account security.</li>
+          <li>Secure systems and data handling practices.</li>
+          <li>Confidentiality obligations for relevant personnel and service providers.</li>
+          <li>Reasonable safeguards when transferring or sharing information.</li>
+        </ul>
+        <p>We expect our personnel, contractors and authorised service providers to handle information responsibly and maintain appropriate confidentiality.</p>
+        <p>While we make reasonable efforts to protect information, no electronic storage or transmission system can be guaranteed to be completely secure.</p>
+
+        <h4>9. Data Retention and Deletion</h4>
+        <p>LEADPLAY retains information only for as long as reasonably necessary to fulfil the purpose for which it was collected or processed, deliver agreed services, comply with contractual and legal obligations, maintain relevant business records and resolve disputes.</p>
+        <p>For client directed campaigns, retention and deletion of prospect information will be governed by the applicable service agreement, client instructions and legal requirements.</p>
+        <p>Where information is no longer required, we take reasonable steps to delete, anonymise or securely dispose of it, subject to applicable legal and operational requirements.</p>
+        <p>Where necessary, limited suppression records may be retained to honour opt out requests and prevent individuals from receiving further unwanted communications.</p>
+
+        <h4>10. Individual Privacy Rights and Requests</h4>
+        <p>LEADPLAY respects the rights of individuals concerning their personal information.</p>
+        <p>Subject to applicable laws, individuals may request:</p>
+        <ul>
+          <li>Access to information concerning their personal data.</li>
+          <li>Correction or updating of inaccurate information.</li>
+          <li>Deletion of personal information where applicable.</li>
+          <li>Withdrawal of consent where processing is based on consent.</li>
+          <li>Opt-out from further marketing or business communications.</li>
+          <li>Information or clarification regarding the processing of their personal information.</li>
+          <li>Assistance in raising privacy related concerns or complaints.</li>
+        </ul>
+        <p>Individuals may submit privacy related requests using the contact details provided in this policy.</p>
+        <p>Where information is processed on behalf of a client, LEADPLAY may coordinate the request with the relevant client, where appropriate, to ensure that it is addressed by the responsible party.</p>
+        <p>We will review and respond to requests in accordance with applicable legal requirements.</p>
+
+        <h4>11. Cookies and Third-Party Services</h4>
+        <p>Our website may use cookies and similar technologies to improve website functionality, understand visitor behaviour, analyse website traffic and enhance user experience.</p>
+        <p>We may use third party services for website hosting, analytics, communication, security and business operations.</p>
+        <p>These third party service providers may have their own privacy policies and data handling practices.</p>
+        <p>Visitors are encouraged to review the applicable privacy policies of third party websites and services they access.</p>
+
+        <h4>12. International Data Processing</h4>
+        <p>LEADPLAY may provide services to clients and businesses located in India and other international markets.</p>
+        <p>In connection with our business operations and service delivery, information may be processed or stored in locations outside the country in which it was originally collected.</p>
+        <p>Any such processing or transfer will be subject to applicable data protection laws, contractual obligations and relevant safeguards.</p>
+
+        <h4>13. Legal and Regulatory Compliance</h4>
+        <p>LEADPLAY is committed to conducting its business in accordance with applicable privacy, data protection, electronic communication, marketing and telecommunications laws and regulations.</p>
+        <p>Our data handling practices are intended to align with applicable Indian data protection requirements, including the Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025, as and when their respective provisions become applicable.</p>
+        <p>Where our services involve international clients or campaigns, we will take into consideration relevant data protection and communication requirements applicable to those jurisdictions.</p>
+
+        <h4>14. Changes to This Privacy Policy</h4>
+        <p>LEADPLAY reserves the right to update or modify this Privacy Policy from time to time to reflect changes in our business operations, technology, legal requirements or data protection practices.</p>
+        <p>Any updated version will be published on our website along with the revised effective date.</p>
+        <p>We encourage visitors, clients and other relevant individuals to review this policy periodically.</p>
+
+        <h4>15. Contact Us</h4>
+        <p>If you have any questions, concerns, requests or complaints relating to this Privacy Policy or the way LEADPLAY handles personal information, please contact us using the details below.</p>
+        <div class="lp-policy-contact-details">
+          <p><strong>Company:</strong> LEADPLAY</p>
+          <p><strong>Email:</strong> <span data-lp-privacy-email></span></p>
+          <p><strong>Website:</strong> <span data-lp-privacy-website></span></p>
+          <p><strong>Registered Office:</strong> <span data-lp-privacy-address></span></p>
         </div>
-        <p><strong>Meaningful Leads. Meaningful Conversations. Measurable Opportunities.</strong></p>`
+        <p>We are committed to addressing privacy related concerns in a responsible, transparent and timely manner.</p>`
     },
     cookies: {
       title: 'Cookie Policy',

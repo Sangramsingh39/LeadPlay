@@ -15,6 +15,7 @@ window.LEADPLAY_CONFIG = {
   /* Leave blank or placeholder until official client values are supplied */
   contact: {
     officialEmail: '', // Supplied by Albert prior to launch
+    privacyEmail: '', // Optional separate privacy contact email; falls back to officialEmail
     officialPhone: '', // Supplied by Albert prior to launch (do not add to enquiry form without approval)
     campaignEmail: '', // Supplied by Albert prior to launch
     optOutNotificationEmail: '', // Recipient email for New Email Opt-out Request notifications

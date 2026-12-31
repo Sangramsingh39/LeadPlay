@@ -370,30 +370,33 @@
             legalBody.scrollTop = 0;
             if (key === 'privacy' && window.LEADPLAY_CONFIG && window.LEADPLAY_CONFIG.contact) {
               const contactCfg = window.LEADPLAY_CONFIG.contact;
-              const block = legalBody.querySelector('#lpPrivacyContactBlock');
-              const emailRow = legalBody.querySelector('#lpPrivacyMetaEmail');
-              const webRow = legalBody.querySelector('#lpPrivacyMetaWebsite');
-              const addrRow = legalBody.querySelector('#lpPrivacyMetaAddress');
-              const emailSpan = legalBody.querySelector('[data-lp-email]');
-              const webSpan = legalBody.querySelector('[data-lp-website]');
-              const addrSpan = legalBody.querySelector('[data-lp-address]');
-              let hasAny = false;
-              if (contactCfg.officialEmail && emailRow && emailSpan) {
-                emailSpan.textContent = contactCfg.officialEmail;
-                emailRow.style.display = '';
-                hasAny = true;
+              const emailSpan = legalBody.querySelector('[data-lp-privacy-email]');
+              const webSpan = legalBody.querySelector('[data-lp-privacy-website]');
+              const addrSpan = legalBody.querySelector('[data-lp-privacy-address]');
+              const privacyEmail = contactCfg.privacyEmail || contactCfg.officialEmail;
+              if (emailSpan) {
+                emailSpan.innerHTML = '';
+                if (privacyEmail) {
+                  const a = document.createElement('a');
+                  a.href = `mailto:${privacyEmail}`;
+                  a.textContent = privacyEmail;
+                  emailSpan.appendChild(a);
+                }
               }
-              if (contactCfg.officialWebsiteUrl && webRow && webSpan) {
-                webSpan.textContent = contactCfg.officialWebsiteUrl;
-                webRow.style.display = '';
-                hasAny = true;
+              if (webSpan) {
+                webSpan.innerHTML = '';
+                if (contactCfg.officialWebsiteUrl) {
+                  const a = document.createElement('a');
+                  a.href = contactCfg.officialWebsiteUrl;
+                  a.target = '_blank';
+                  a.rel = 'noopener noreferrer';
+                  a.textContent = contactCfg.officialWebsiteUrl;
+                  webSpan.appendChild(a);
+                }
               }
-              if (contactCfg.registeredAddress && addrRow && addrSpan) {
-                addrSpan.textContent = contactCfg.registeredAddress;
-                addrRow.style.display = '';
-                hasAny = true;
+              if (addrSpan) {
+                addrSpan.textContent = contactCfg.registeredAddress || '';
               }
-              if (block) block.style.display = hasAny ? '' : 'none';
             }
           }
           legalModal.classList.add('is-open');
