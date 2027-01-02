@@ -97,8 +97,50 @@
             </div>
           </div>
           <div class="col-lg-7">
-            <div class="lp-render-frame" style="aspect-ratio:16/10;border:1px solid var(--lp-border);">
-              <img src="assets/images/tech/tech-hero-futuristic.jpg" alt="Futuristic enterprise technology ecosystem connecting a crystal AI core, floating dashboards, laptop, smartphone, and server blades" class="anim-ken-burns">
+            <div class="lp-tech-reel" id="lpTechReel" aria-label="Animated futuristic technology showreel across industries">
+              <div class="lp-tr-slides">
+                <div class="lp-tr-slide is-active" data-tr-title="AI Core &amp; Automation" data-tr-sub="Intelligent AI processing connected into enterprise workflows">
+                  <img src="assets/images/tech/tech-hero-futuristic.jpg" alt="Futuristic enterprise AI core connecting dashboards, laptop, smartphone, and servers">
+                </div>
+                <div class="lp-tr-slide" data-tr-title="Web Applications &amp; Portals" data-tr-sub="Interactive browser-based SaaS platforms and custom dashboards">
+                  <img src="assets/images/tech/tech-webapp-futuristic.jpg" alt="Translucent glass laptop with floating analytics and Kanban web application panels">
+                </div>
+                <div class="lp-tr-slide" data-tr-title="Mobile App Ecosystems" data-tr-sub="Sleek cross-platform experiences with live maps and telemetry">
+                  <img src="assets/images/tech/tech-mobile-futuristic.jpg" alt="Floating titanium smartphones displaying colorful route maps and mobile app interfaces">
+                </div>
+                <div class="lp-tr-slide" data-tr-title="Cloud &amp; API Integration" data-tr-sub="Reliable data bridges unifying servers, CRMs, and cloud apps">
+                  <img src="assets/images/industries/cloud.jpg" alt="Cloud infrastructure linking enterprise servers through luminous data streams">
+                </div>
+                <div class="lp-tr-slide" data-tr-title="Enterprise Software Systems" data-tr-sub="Connected platforms engineered for complex business operations">
+                  <img src="assets/images/industries/enterprise-tech.jpg" alt="Interconnected enterprise technology campus with floating executive dashboards">
+                </div>
+                <div class="lp-tr-slide" data-tr-title="Digital Transformation" data-tr-sub="Modernising legacy manual workflows into fast cloud systems">
+                  <img src="assets/images/industries/digital-transform-light.jpg" alt="Legacy folders transforming through a glowing portal into modern cloud apps">
+                </div>
+              </div>
+              <canvas id="lpTechReelCanvas" class="lp-tr-canvas" aria-hidden="true"></canvas>
+              <div class="lp-tr-shade" aria-hidden="true"></div>
+              <div class="lp-tr-top">
+                <span class="lp-tr-live"><i></i>TECH SHOWREEL</span>
+                <div class="lp-tr-top-right">
+                  <span class="lp-tr-count" id="lpTrCount">01 / 06</span>
+                  <button type="button" class="lp-tr-ctrl" id="lpTrToggle" aria-label="Pause technology showreel" title="Pause / Play">&#10074;&#10074;</button>
+                </div>
+              </div>
+              <div class="lp-tr-dock">
+                <div class="lp-tr-caption">
+                  <div class="lp-tr-title" id="lpTrTitle">AI Core &amp; Automation</div>
+                  <div class="lp-tr-sub" id="lpTrSub">Intelligent AI processing connected into enterprise workflows</div>
+                </div>
+                <div class="lp-tr-tabs" role="tablist" aria-label="Choose technology industry scene">
+                  <button type="button" class="lp-tr-tab is-active" data-tr-idx="0" role="tab" aria-selected="true"><span>AI Core</span><i></i></button>
+                  <button type="button" class="lp-tr-tab" data-tr-idx="1" role="tab" aria-selected="false"><span>Web Apps</span><i></i></button>
+                  <button type="button" class="lp-tr-tab" data-tr-idx="2" role="tab" aria-selected="false"><span>Mobile</span><i></i></button>
+                  <button type="button" class="lp-tr-tab" data-tr-idx="3" role="tab" aria-selected="false"><span>Cloud</span><i></i></button>
+                  <button type="button" class="lp-tr-tab" data-tr-idx="4" role="tab" aria-selected="false"><span>Enterprise</span><i></i></button>
+                  <button type="button" class="lp-tr-tab" data-tr-idx="5" role="tab" aria-selected="false"><span>Transform</span><i></i></button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -114,9 +156,9 @@
         </div>
 
         <div class="row g-4" data-reveal-stagger>
-          <div class="col-md-6 col-xl-4"><div class="lp-tech-card lp-sheen"><div class="lp-tech-media"><img src="assets/images/tech/tech-web.jpg" alt="Responsive corporate website browser window and smartphone interface" loading="lazy"><span class="lp-service-num">01</span><span class="lp-tech-tag">Wireframe → Live</span></div><div class="lp-tech-body"><h3 class="lp-service-title">Corporate Website Development</h3><p class="lp-service-desc">Responsive, high-craft digital foundations built for enterprise credibility.</p></div></div></div>
-          <div class="col-md-6 col-xl-4"><div class="lp-tech-card lp-sheen"><div class="lp-tech-media"><img src="assets/images/tech/tech-webapp.jpg" alt="Web application dashboard transforming spreadsheet records into organised cards" loading="lazy"><span class="lp-service-num">02</span><span class="lp-tech-tag">Sheet → App</span></div><div class="lp-tech-body"><h3 class="lp-service-title">Web Application Development</h3><p class="lp-service-desc">Interactive browser-based business applications tailored to operational workflows.</p></div></div></div>
-          <div class="col-md-6 col-xl-4"><div class="lp-tech-card lp-sheen"><div class="lp-tech-media"><img src="assets/images/tech/tech-mobile.jpg" alt="Modern smartphones displaying mobile application interfaces and navigation" loading="lazy"><span class="lp-service-num">03</span><span class="lp-tech-tag">App Journey</span></div><div class="lp-tech-body"><h3 class="lp-service-title">Mobile Application Development</h3><p class="lp-service-desc">Sleek cross-platform and mobile-first experiences for connected teams.</p></div></div></div>
+          <div class="col-md-6 col-xl-4"><div class="lp-tech-card lp-sheen"><div class="lp-tech-media lp-tech-video-stage"><div class="lp-tv-grid" aria-hidden="true"></div><div class="lp-tv-meta" aria-hidden="true"><span class="lp-tv-live"><i></i>LIVE TEASER</span><span class="lp-tv-chip">Desktop &middot; Mobile</span><span class="lp-tv-chip">Smooth Motion UI</span></div><div class="lp-tv-phone"><video id="lpCorpWebTeaser" src="assets/videos/corporate-website-demo.mp4" poster="assets/images/tech/tech-hero-futuristic.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animated corporate real estate website teaser preview"></video><span class="lp-tv-glare" aria-hidden="true"></span></div><button type="button" class="lp-tv-toggle" id="lpCorpWebToggle" aria-label="Pause website teaser video" title="Pause / Play teaser">&#10074;&#10074;</button><span class="lp-service-num">01</span></div><div class="lp-tech-body"><h3 class="lp-service-title">Corporate Website Development</h3><p class="lp-service-desc">Responsive, high-craft digital foundations built for enterprise credibility.</p></div></div></div>
+          <div class="col-md-6 col-xl-4"><div class="lp-tech-card lp-sheen"><div class="lp-tech-media is-animated-render"><img src="assets/images/tech/tech-webapp-futuristic.jpg" alt="Translucent laptop with floating colorful web application dashboards and connected API nodes" loading="lazy"><span class="lp-service-num">02</span><span class="lp-tech-tag">Sheet → App</span></div><div class="lp-tech-body"><h3 class="lp-service-title">Web Application Development</h3><p class="lp-service-desc">Interactive browser-based business applications tailored to operational workflows.</p></div></div></div>
+          <div class="col-md-6 col-xl-4"><div class="lp-tech-card lp-sheen"><div class="lp-tech-media is-animated-render is-delay"><img src="assets/images/tech/tech-mobile-futuristic.jpg" alt="Two floating titanium smartphones displaying colorful route maps, analytics, and biometric UI cards" loading="lazy"><span class="lp-service-num">03</span><span class="lp-tech-tag">App Journey</span></div><div class="lp-tech-body"><h3 class="lp-service-title">Mobile Application Development</h3><p class="lp-service-desc">Sleek cross-platform and mobile-first experiences for connected teams.</p></div></div></div>
           <div class="col-md-6 col-xl-4"><div class="lp-tech-card lp-sheen"><div class="lp-tech-media"><img src="assets/images/photos/qualification.jpg" alt="Business professionals collaborating using a custom secure business portal" loading="lazy"><span class="lp-service-num">04</span><span class="lp-tech-tag">Email → Portal</span></div><div class="lp-tech-body"><h3 class="lp-service-title">Custom Business Portals</h3><p class="lp-service-desc">Structured client and partner portals designed around clear access and usability.</p></div></div></div>
           <div class="col-md-6 col-xl-4"><div class="lp-tech-card lp-sheen"><div class="lp-tech-media"><img src="assets/images/photos/tracker-leaders.jpg" alt="Technology leaders reviewing executive dashboards and reporting displays" loading="lazy"><span class="lp-service-num">05</span><span class="lp-tech-tag">Logs → Insights</span></div><div class="lp-tech-body"><h3 class="lp-service-title">Dashboards &amp; Reporting Systems</h3><p class="lp-service-desc">Visual reporting interfaces turning operational data into clear visibility.</p></div></div></div>
           <div class="col-md-6 col-xl-4"><div class="lp-tech-card lp-sheen"><div class="lp-tech-media"><img src="assets/images/tech/tech-hero-futuristic.jpg" alt="Futuristic AI integration core linking intelligent streams to enterprise software" loading="lazy"><span class="lp-service-num">06</span><span class="lp-tech-tag">Email → AI → CRM</span></div><div class="lp-tech-body"><h3 class="lp-service-title">AI Integration</h3><p class="lp-service-desc">Connecting intelligent AI processors smoothly into existing software ecosystems.</p></div></div></div>
@@ -297,5 +339,150 @@
   <script src="assets/js/animations.js" defer></script>
   <script src="assets/js/consent.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const vid = document.getElementById('lpCorpWebTeaser');
+      const btn = document.getElementById('lpCorpWebToggle');
+      if (!vid || !btn) return;
+      const sync = () => {
+        const paused = vid.paused;
+        btn.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+        btn.setAttribute('aria-label', paused ? 'Play website teaser video' : 'Pause website teaser video');
+      };
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        vid.pause();
+      }
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (vid.paused) vid.play().catch(() => {});
+        else vid.pause();
+        sync();
+      });
+      vid.addEventListener('play', sync);
+      vid.addEventListener('pause', sync);
+      sync();
+
+      // Futuristic Multi-Industry Hero Showreel
+      const reel = document.getElementById('lpTechReel');
+      if (reel) {
+        const slides = Array.from(reel.querySelectorAll('.lp-tr-slide'));
+        const tabs = Array.from(reel.querySelectorAll('.lp-tr-tab'));
+        const titleEl = document.getElementById('lpTrTitle');
+        const subEl = document.getElementById('lpTrSub');
+        const countEl = document.getElementById('lpTrCount');
+        const toggleBtn = document.getElementById('lpTrToggle');
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const DURATION = 3800;
+        let idx = 0;
+        let playing = !reduceMotion;
+        let timer = null;
+
+        const goTo = (nextIdx) => {
+          idx = (nextIdx + slides.length) % slides.length;
+          slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+          tabs.forEach((t, i) => {
+            const active = i === idx;
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', String(active));
+            if (active) {
+              void t.offsetWidth;
+              t.classList.add('is-active');
+            }
+          });
+          const cur = slides[idx];
+          if (titleEl) titleEl.textContent = cur.dataset.trTitle || '';
+          if (subEl) subEl.textContent = cur.dataset.trSub || '';
+          if (countEl) countEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        };
+
+        const syncPlayBtn = () => {
+          reel.classList.toggle('is-paused', !playing);
+          if (toggleBtn) {
+            toggleBtn.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+            toggleBtn.setAttribute('aria-label', playing ? 'Pause technology showreel' : 'Play technology showreel');
+          }
+        };
+
+        const schedule = () => {
+          clearInterval(timer);
+          if (playing) {
+            timer = setInterval(() => {
+              if (!document.hidden) goTo(idx + 1);
+            }, DURATION);
+          }
+        };
+
+        tabs.forEach((t) => {
+          t.addEventListener('click', () => {
+            goTo(Number(t.dataset.trIdx) || 0);
+            schedule();
+          });
+        });
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            playing = !playing;
+            syncPlayBtn();
+            schedule();
+          });
+        }
+
+        reel.addEventListener('mouseenter', () => { if (playing) { clearInterval(timer); reel.classList.add('is-paused'); } });
+        reel.addEventListener('mouseleave', () => { if (playing) { reel.classList.remove('is-paused'); schedule(); } });
+
+        syncPlayBtn();
+        schedule();
+
+        // Lightweight animated neural signal overlay canvas
+        const canvas = document.getElementById('lpTechReelCanvas');
+        if (canvas && !reduceMotion) {
+          const ctx = canvas.getContext('2d');
+          const colors = ['rgba(6,182,212,0.55)', 'rgba(37,99,235,0.50)', 'rgba(124,58,237,0.45)', 'rgba(255,59,71,0.55)'];
+          const nodes = Array.from({ length: 18 }, (_, i) => ({
+            x: Math.random(), y: Math.random(),
+            vx: (Math.random() - 0.5) * 0.00055,
+            vy: (Math.random() - 0.5) * 0.00055,
+            r: 2 + (i % 3) * 0.9,
+            c: colors[i % colors.length]
+          }));
+          const resize = () => {
+            const rect = reel.getBoundingClientRect();
+            canvas.width = Math.max(1, Math.round(rect.width * (window.devicePixelRatio || 1)));
+            canvas.height = Math.max(1, Math.round(rect.height * (window.devicePixelRatio || 1)));
+          };
+          resize();
+          window.addEventListener('resize', resize, { passive: true });
+          const tick = () => {
+            if (!document.hidden) {
+              const w = canvas.width, h = canvas.height;
+              ctx.clearRect(0, 0, w, h);
+              for (const n of nodes) {
+                n.x += n.vx; n.y += n.vy;
+                if (n.x < 0 || n.x > 1) n.vx *= -1;
+                if (n.y < 0 || n.y > 1) n.vy *= -1;
+              }
+              for (let i = 0; i < nodes.length; i++) {
+                const a = nodes[i];
+                for (let j = i + 1; j < nodes.length; j++) {
+                  const b = nodes[j];
+                  const dx = (a.x - b.x) * w, dy = (a.y - b.y) * h;
+                  const dist = Math.hypot(dx, dy);
+                  if (dist < w * 0.22) {
+                    ctx.strokeStyle = `rgba(37,99,235,${(1 - dist / (w * 0.22)) * 0.24})`;
+                    ctx.lineWidth = Math.max(1, w / 900);
+                    ctx.beginPath(); ctx.moveTo(a.x * w, a.y * h); ctx.lineTo(b.x * w, b.y * h); ctx.stroke();
+                  }
+                }
+                ctx.fillStyle = a.c;
+                ctx.beginPath(); ctx.arc(a.x * w, a.y * h, a.r * Math.max(1, w / 720), 0, Math.PI * 2); ctx.fill();
+              }
+            }
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      }
+    });
+  </script>
 </body>
 </html>
